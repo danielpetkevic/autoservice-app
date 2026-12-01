@@ -34,7 +34,7 @@ class UpdateRepairOrderRequest extends FormRequest
                     fn (Builder $query) => $query->whereIn('id', User::role('mechanic')->select('users.id')->toBase())
                 ),
             ],
-            'status' => ['required', 'string', Rule::in(['in_progress', 'completed', 'cancelled'])],
+            'status' => ['required', 'string', Rule::in(['in_progress', 'completed', 'cancelled', 'pending'])],
             'diagnosis' => ['nullable', 'string', 'max:255'],
             'repair_notes' => ['nullable', 'string'],
             'start_date' => ['nullable', 'date'],

@@ -213,11 +213,14 @@ export default function EditRepairOrderInputs({
                             <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                            {repairOrderStatuses.map((value) => (
-                                <SelectItem key={value} value={value}>
-                                    {t(`repair_order.${value}`)}
-                                </SelectItem>
-                            ))}
+                            {repairOrderStatuses.map(
+                                (value) =>
+                                    value !== 'completed' && (
+                                        <SelectItem key={value} value={value}>
+                                            {t(`repair_order.${value}`)}
+                                        </SelectItem>
+                                    ),
+                            )}
                         </SelectContent>
                     </Select>
                 </FormField>

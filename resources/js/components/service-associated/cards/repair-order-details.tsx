@@ -8,18 +8,15 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { RepairOrder } from '@/types';
 import { Badge } from '@/components/ui/badge';
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipTrigger,
-} from '@/components/ui/tooltip';
+import RepairOrderTotalCost from './repair-order-total';
 
 interface Props {
     item: RepairOrder;
+    isAdmin: boolean;
 }
 
-export default function RepairOrderDetails({ item }: Props) {
-    const { i18n, t } = useTranslation();
+export default function RepairOrderDetails({ item, isAdmin }: Props) {
+    const { t } = useTranslation();
 
     const performedServiceIds = new Set(
         item.services.map((service) => service.id),
@@ -28,11 +25,6 @@ export default function RepairOrderDetails({ item }: Props) {
     const cancelledServices = item.appointment.services.filter(
         (service) => !performedServiceIds.has(service.id),
     );
-
-    const currency = new Intl.NumberFormat(i18n.language, {
-        style: 'currency',
-        currency: 'EUR',
-    });
 
     return (
         <div className="space-y-5">
@@ -164,54 +156,7 @@ export default function RepairOrderDetails({ item }: Props) {
             </section>
 
             <section className="space-y-3 border-t pt-4">
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <div className="flex cursor-help items-center justify-between gap-3 rounded-xl bg-muted/40 p-4">
-                            <span className="text-sm text-muted-foreground">
-                                {t('repair_order.total_cost')}
-                            </span>
-                            <span className="font-semibold tabular-nums">
-                                {currency.format(item.total_cost)}
-                            </span>
-                        </div>
-                    </TooltipTrigger>
-
-                    <TooltipContent
-                        side="top"
-                        align="center"
-                        sideOffset={8}
-                        className="w-fit rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-lg"
-                    >
-                        <div className="space-y-3">
-                            <div className="flex items-center justify-between gap-6 text-sm">
-                                <span className="text-muted-foreground">
-                                    {t('repair_order.services_cost')}
-                                </span>
-                                <span className="shrink-0 font-medium tabular-nums">
-                                    {currency.format(item.services_cost)}
-                                </span>
-                            </div>
-
-                            <div className="flex items-center justify-between gap-6 text-sm">
-                                <span className="text-muted-foreground">
-                                    {t('repair_order.parts_cost')}
-                                </span>
-                                <span className="shrink-0 font-medium tabular-nums">
-                                    {currency.format(item.parts_cost)}
-                                </span>
-                            </div>
-
-                            <div className="flex items-center justify-between gap-6 border-t pt-3 text-sm">
-                                <span className="font-semibold">
-                                    {t('repair_order.total_cost')}
-                                </span>
-                                <span className="shrink-0 font-semibold tabular-nums">
-                                    {currency.format(item.total_cost)}
-                                </span>
-                            </div>
-                        </div>
-                    </TooltipContent>
-                </Tooltip>
+                <RepairOrderTotalCost item={item} isAdmin={isAdmin} />
             </section>
         </div>
     );

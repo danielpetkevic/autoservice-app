@@ -33,6 +33,7 @@ class RolePermissionSeeder extends Seeder
             'repair_orders.update',
             'repair_orders.cancel',
             'repair_orders.delete',
+            'repair_orders.pay',
 
             // Users
             'users.manage',
@@ -52,6 +53,10 @@ class RolePermissionSeeder extends Seeder
 
             'parts.view',
             'parts.manage',
+
+            // Payments
+
+            'payments.view',
         ];
 
         foreach ($permissions as $permission) {
@@ -101,6 +106,7 @@ class RolePermissionSeeder extends Seeder
             'appointments.update',
             'appointments.cancel',
             'repair_orders.view',
+            'repair_orders.pay',
             'service_categories.view',
             'services.viewActive',
         ]);

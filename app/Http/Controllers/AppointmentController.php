@@ -22,6 +22,7 @@ class AppointmentController extends Controller
         Gate::authorize('viewAny', Appointment::class);
 
         $user = $request->user();
+        $search = trim((string) $request->query('search', ''));
         $appointmentsQuery = Appointment::query()
             ->with(['vehicle', 'services', 'repairOrder']);
 
@@ -39,9 +40,22 @@ class AppointmentController extends Controller
             abort(403);
         }
 
+        $appointmentsQuery->when($search !== '', function ($query) use ($search) {
+            $query->where(function ($query) use ($search) {
+                $query->whereHas('vehicle', function ($query) use ($search) {
+                    $query->where('brand', 'like', "%{$search}%")
+                        ->orWhere('model', 'like', "%{$search}%")
+                        ->orWhere('license_plate', 'like', "%{$search}%");
+                })->orWhereHas('user', function ($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%");
+                });
+            });
+        });
+
         $appointments = $appointmentsQuery
             ->orderBy('appointment_at', 'desc')
             ->paginate(12)
+            ->withQueryString()
             ->through(fn (Appointment $appointment) => [
                 ...$appointment->toArray(),
                 'can' => [
@@ -56,6 +70,7 @@ class AppointmentController extends Controller
             'appointments' => $appointments,
             'header' => $header,
             'paragraph' => $paragraph,
+            'filters' => ['search' => $search],
             'can' => [
                 'create' => Gate::allows('create', Appointment::class),
             ],

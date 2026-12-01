@@ -6,7 +6,8 @@
         "service_categories": "Service Categories",
         "parts": "Parts",
         "appointments": "Appointments",
-        "repair_orders": "Repair Orders"
+        "repair_orders": "Repair Orders",
+        "payments": "Payments"
     },
     "services": {
         "title": "Service Management",
@@ -227,7 +228,8 @@
         "repair_select_services_help": "Select one or more services you performed during the repair order.",
         "select_repair_parts_help": "Select one or more parts you used during the repair order.",
         "show_parts": "Add parts",
-        "clear_search": "Clear search"
+        "clear_search": "Clear search",
+        "owner": "Owner"
     },
     "placeholders": {
         "select_appointment": "Select an appointment",
@@ -254,6 +256,7 @@
         "select_vehicle": "Select a vehicle",
         "appointment_notes": "Add any notes or special instructions for the appointment...",
         "select_date": "Select a date and time",
+        "search": "Search...",
         "search_parts": "Search parts by name or SKU...",
         "username": "Enter your username"
     },
@@ -298,7 +301,8 @@
         "no_repair_orders": "No repair orders found.",
         "create_repair_order_empty": "Create a repair order to track a service.",
         "add_repair_order": "Add Repair Order",
-        "no_parts_found": "No parts found."
+        "no_parts_found": "No parts found.",
+        "no_search_results": "No results match your search."
     },
     "vehicle": {
         "add_title": "Add New Vehicle",
@@ -477,6 +481,24 @@
         "add_extra_service": "Add extra services",
         "hide_extra_services": "Hide extra services",
         "services_cost": "Services Cost",
-        "parts_cost": "Parts Cost"
+        "parts_cost": "Parts Cost",
+        "pending": "Waiting for Payment"
+    },
+    "payment": {
+        "pay": "Pay",
+        "paid": "Paid",
+        "unpaid": "Unpaid",
+        "cannot": "Cannot pay",
+        "cannot_explanation": "You cannot pay for this repair order because it is not completed yet or appointment is not submitted as complete.",
+        "processing": "Processing payment...",
+        "index_description": "View and manage repair order payments.",
+        "no_payments": "No payments found",
+        "no_payments_description": "Payment records will appear here.",
+        "id": "Payment ID",
+        "method": "Method",
+        "date": "Date",
+        "completed": "Completed",
+        "pending": "Pending",
+        "failed": "Failed"
     }
 }

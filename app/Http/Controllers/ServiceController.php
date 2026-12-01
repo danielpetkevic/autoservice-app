@@ -16,15 +16,27 @@ class ServiceController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index(Request $request): Response
     {
         Gate::authorize('viewActive', Service::class);
         Gate::authorize('viewInactive', Service::class);
 
+        $search = trim((string) $request->query('search', ''));
         $services = Service::query()
             ->with('serviceCategory')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%")
+                        ->orWhereHas('serviceCategory', function ($query) use ($search) {
+                            $query->where('name', 'like', "%{$search}%")
+                                ->orWhere('description', 'like', "%{$search}%");
+                        });
+                });
+            })
             ->orderBy('name')
             ->paginate(12)
+            ->withQueryString()
             ->through(fn (Service $service) => [
                 ...$service->toArray(),
                 'can' => [
@@ -41,6 +53,7 @@ class ServiceController extends Controller
 
             'header' => 'listings.services',
             'paragraph' => 'listings.services_description',
+            'filters' => ['search' => $search],
             'can' => [
                 'create' => Gate::allows('create', Service::class),
             ],

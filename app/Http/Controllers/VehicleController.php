@@ -18,6 +18,7 @@ class VehicleController extends Controller
         Gate::authorize('viewAny', Vehicle::class);
 
         $user = $request->user();
+        $search = trim((string) $request->query('search', ''));
 
         $vehicles = Vehicle::query()->with([
             'user',
@@ -39,12 +40,22 @@ class VehicleController extends Controller
             abort(403);
         }
 
+        $vehicles->when($search !== '', function ($query) use ($search) {
+            $query->where(function ($query) use ($search) {
+                $query->where('brand', 'like', "%{$search}%")
+                    ->orWhere('model', 'like', "%{$search}%")
+                    ->orWhere('license_plate', 'like', "%{$search}%")
+                    ->orWhere('vin', 'like', "%{$search}%");
+            });
+        });
+
         return inertia('vehicles/index', [
             'vehicles' => VehicleResource::collection(
-                $vehicles->latest()->paginate(10)
+                $vehicles->latest()->paginate(10)->withQueryString()
             ),
             'header' => $header,
             'paragraph' => $paragraph,
+            'filters' => ['search' => $search],
             'role' => $user->getRoleNames()->first(),
             'can' => [
                 'create' => Gate::allows('create', Vehicle::class),

@@ -16,13 +16,21 @@ class PartController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index(Request $request): Response
     {
         Gate::authorize('viewAny', Part::class);
 
+        $search = trim((string) $request->query('search', ''));
         $parts = Part::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('sku', 'like', "%{$search}%");
+                });
+            })
             ->orderBy('name')
             ->paginate(12)
+            ->withQueryString()
             ->through(fn (Part $part) => [
                 ...$part->toArray(),
                 'can' => [
@@ -35,6 +43,7 @@ class PartController extends Controller
             'parts' => $parts,
             'header' => 'listings.parts',
             'paragraph' => 'listings.parts_description',
+            'filters' => ['search' => $search],
             'can' => [
                 'create' => Gate::allows('create', Part::class),
             ],

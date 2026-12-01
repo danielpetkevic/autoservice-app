@@ -6,7 +6,8 @@
         "service_categories": "Paslaugų kategorijos",
         "parts": "Detalės",
         "appointments": "Vizitai",
-        "repair_orders": "Remonto užsakymai"
+        "repair_orders": "Remonto užsakymai",
+        "payments": "Mokėjimai"
     },
     "services": {
         "title": "Paslaugų valdymas",
@@ -225,7 +226,8 @@
         "repair_select_services_help": "Pasirinkite vieną ar kelias paslaugas, kurias atlikote remonto užsakyme.",
         "select_repair_parts_help": "Pasirinkite vieną ar kelias detales, kurias naudojote remonto užsakyme.",
         "show_parts": "Pridėti detales",
-        "clear_search": "Išvalyti paiešką"
+        "clear_search": "Išvalyti paiešką",
+        "owner": "Savininkas"
     },
     "placeholders": {
         "select_appointment": "Pasirinkite vizitą",
@@ -252,6 +254,7 @@
         "select_vehicle": "Pasirinkite transporto priemonę",
         "appointment_notes": "Pridėkite bet kokias pastabas ar specialius nurodymus dėl vizito...",
         "select_date": "Pasirinkite datą ir laiką",
+        "search": "Ieškoti...",
         "edit_repair_order": "Redaguoti remonto užsakymą",
         "edit_repair_order_description": "Atnaujinkite šio remonto užsakymo informaciją.",
         "search_parts": "Ieškoti detalių pagal pavadinimą ar SKU...",
@@ -298,7 +301,8 @@
         "no_repair_orders": "Remonto užsakymų nerasta.",
         "create_repair_order_empty": "Sukurkite remonto užsakymą, kad sektumėte paslaugą.",
         "add_repair_order": "Pridėti remonto užsakymą",
-        "no_parts_found": "Detalių nerasta."
+        "no_parts_found": "Detalių nerasta.",
+        "no_search_results": "Pagal paiešką rezultatų nerasta."
     },
     "vehicle": {
         "add_title": "Pridėti naują transporto priemonę",
@@ -477,6 +481,24 @@
         "add_extra_service": "Pridėti papildomas paslaugas",
         "hide_extra_services": "Slėpti papildomas paslaugas",
         "services_cost": "Paslaugų kaina",
-        "parts_cost": "Detalių kaina"
+        "parts_cost": "Detalių kaina",
+        "pending": "Laukia mokėjimo"
+    },
+    "payment": {
+        "pay": "Mokėti",
+        "paid": "Apmokėta",
+        "unpaid": "Neapmokėta",
+        "cannot": "Negalima",
+        "cannot_explanation": "Negalite mokėti už šį remonto užsakymą, nes jis dar nėra užbaigtas arba vizitas nebuvo pateiktas kaip baigtas.",
+        "processing": "Apdorojamas mokėjimas...",
+        "index_description": "Peržiūrėti ir tvarkyti remonto užsakymų mokėjimus.",
+        "no_payments": "Nerasta mokėjimų",
+        "no_payments_description": "Mokėjimų įrašai atsiras čia.",
+        "id": "Mokėjimo ID",
+        "method": "Būdas",
+        "date": "Data",
+        "completed": "Užbaigta",
+        "pending": "Laukia",
+        "failed": "Nepavyko"
     }
 }

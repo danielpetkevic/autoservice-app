@@ -27,6 +27,7 @@ class RepairOrderController extends Controller
         Gate::authorize('viewAny', RepairOrder::class);
 
         $user = $request->user();
+        $search = trim((string) $request->query('search', ''));
         $repairOrders = RepairOrder::query()->with([
             'appointment.vehicle',
             'appointment.services',
@@ -52,23 +53,51 @@ class RepairOrderController extends Controller
             );
         }
 
+        $repairOrders->when($search !== '', function ($query) use ($search) {
+            $query->where(function ($query) use ($search) {
+                $query->where('diagnosis', 'like', "%{$search}%")
+                    ->orWhereHas('appointment.vehicle', function ($query) use ($search) {
+                        $query->where('brand', 'like', "%{$search}%")
+                            ->orWhere('model', 'like', "%{$search}%")
+                            ->orWhere('license_plate', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('mechanic', function ($query) use ($search) {
+                        $query->where('name', 'like', "%{$search}%");
+                    });
+            });
+        });
+
         return inertia('repair_orders/index', [
             'repairOrders' => $repairOrders->paginate(12)->through(
-                fn (RepairOrder $repairOrder) => [
-                    ...$repairOrder->append([
-                        'services_cost',
-                        'parts_cost',
-                        'total_cost',
-                    ])->toArray(),
-                    'can' => [
-                        'update' => Gate::allows('update', $repairOrder),
-                        'delete' => Gate::allows('delete', $repairOrder),
-                        'cancel' => Gate::allows('cancel', $repairOrder),
-                    ],
-                ]
-            ),
+                function (RepairOrder $repairOrder) {
+                    $paidCents = (int) round(
+                        $repairOrder->payments
+                            ->where('status', 'completed')
+                            ->sum('amount') * 100
+                    );
+
+                    $totalCents = (int) round($repairOrder->total_cost * 100);
+
+                    return [
+                        ...$repairOrder->append([
+                            'services_cost',
+                            'parts_cost',
+                            'total_cost',
+                        ])->toArray(),
+                        'is_paid' => $totalCents > 0 && $paidCents >= $totalCents,
+                        'can' => [
+                            'update' => Gate::allows('update', $repairOrder),
+                            'delete' => Gate::allows('delete', $repairOrder),
+                            'cancel' => Gate::allows('cancel', $repairOrder),
+                            'pay' => Gate::allows('pay', $repairOrder),
+                        ],
+                    ];
+                }
+            )->withQueryString(),
+            'isAdmin' => $user->hasRole('admin'),
             'header' => $header,
             'paragraph' => $paragraph,
+            'filters' => ['search' => $search],
             'can' => ['create' => Gate::allows('create', RepairOrder::class)],
         ]);
 
@@ -183,6 +212,12 @@ class RepairOrderController extends Controller
                     'appointment_id' => __('validation.unique', [
                         'attribute' => 'appointment',
                     ]),
+                ]);
+            }
+
+            if ($validated['status'] === 'completed') {
+                throw ValidationException::withMessages([
+                    'status' => __('validation.custom.repair_order_payment_required'),
                 ]);
             }
 

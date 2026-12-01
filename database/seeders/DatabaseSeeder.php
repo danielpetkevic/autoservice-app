@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Appointment;
 use App\Models\Part;
-use App\Models\Payment;
 use App\Models\RepairOrder;
 use App\Models\Service;
 use App\Models\ServiceCategory;
@@ -16,6 +15,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use LogicException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -50,17 +50,21 @@ class DatabaseSeeder extends Seeder
         $parts = Part::factory(10)->create();
         $services = $this->seedServiceCatalog();
 
+        if ($services->isEmpty()) {
+            throw new LogicException('Service catalog cannot be empty.');
+        }
+
         $vehicles = Vehicle::factory(5)->create([
             'user_id' => $client->id,
         ]);
 
-        foreach ($vehicles as $vehicle) {
-            $isCompleted = fake()->boolean(60);
+        foreach ($vehicles as $index => $vehicle) {
+            $hasRepairOrder = $index >= 2;
 
             $appointment = Appointment::factory()->create([
                 'vehicle_id' => $vehicle->id,
                 'user_id' => $vehicle->user_id,
-                'status' => $isCompleted ? 'completed' : 'scheduled',
+                'status' => $hasRepairOrder ? 'completed' : 'scheduled',
             ]);
 
             $appointmentServices = $services->random(
@@ -71,13 +75,24 @@ class DatabaseSeeder extends Seeder
                 $appointmentServices->modelKeys()
             );
 
-            if (! $isCompleted) {
+            if (! $hasRepairOrder) {
                 continue;
             }
+
+            $repairStatus = match ($index) {
+                2 => 'in_progress',
+                3 => 'pending',
+                4 => 'completed',
+                default => 'completed',
+            };
 
             $repairOrder = RepairOrder::factory()->create([
                 'appointment_id' => $appointment->id,
                 'mechanic_id' => $mechanic->id,
+                'status' => $repairStatus,
+                'completion_date' => $repairStatus === 'completed'
+                    ? now()
+                    : null,
             ]);
 
             $performedServices = $appointmentServices->random(
@@ -88,31 +103,47 @@ class DatabaseSeeder extends Seeder
                 $performedServices->modelKeys()
             );
 
-            $selectedParts = $parts->random(
-                random_int(1, max(1, min(3, $parts->count())))
+            $availableParts = $parts->filter(
+                fn (Part $part) => $part->stock_quantity > 0
             );
 
-            $partsWithQuantity = [];
-
-            foreach ($selectedParts as $part) {
-                $quantity = random_int(
-                    1,
-                    min(2, $part->stock_quantity)
+            if ($availableParts->isNotEmpty()) {
+                $selectedParts = $availableParts->random(
+                    random_int(1, max(1, min(3, $availableParts->count())))
                 );
 
-                $partsWithQuantity[$part->id] = [
-                    'quantity' => $quantity,
-                ];
+                $partsWithQuantity = [];
 
-                $part->decrement('stock_quantity', $quantity);
-                $part->refresh();
+                foreach ($selectedParts as $part) {
+                    $quantity = random_int(
+                        1,
+                        min(2, (int) $part->stock_quantity)
+                    );
+
+                    $partsWithQuantity[$part->id] = [
+                        'quantity' => $quantity,
+                    ];
+
+                    $part->decrement('stock_quantity', $quantity);
+                    $part->refresh();
+                }
+
+                $repairOrder->parts()->attach($partsWithQuantity);
             }
 
-            $repairOrder->parts()->attach($partsWithQuantity);
+            if ($repairStatus === 'completed') {
+                $repairOrder->load(['services', 'parts']);
 
-            Payment::factory()->create([
-                'repair_order_id' => $repairOrder->id,
-            ]);
+                $repairOrder->payments()->create([
+                    'amount' => number_format(
+                        $repairOrder->total_cost,
+                        2,
+                        '.',
+                        ''
+                    ),
+                    'status' => 'completed',
+                ]);
+            }
         }
     }
 

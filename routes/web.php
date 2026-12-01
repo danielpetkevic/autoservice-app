@@ -3,6 +3,7 @@
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PartController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\RepairOrderController;
 use App\Http\Controllers\ServiceCategoryController;
 use App\Http\Controllers\ServiceController;
@@ -35,6 +36,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         [AppointmentController::class, 'cancelStatus']
     )->name('appointments.cancel-status');
     Route::resource('repair_orders', RepairOrderController::class)->except(['show']);
+    Route::post('/repair-orders/{repairOrder}/pay', [PaymentController::class, 'store'])
+        ->middleware('auth')
+        ->name('repair_orders.pay');
+    Route::resource('payments', PaymentController::class)->only(['index']);
 });
 
 require __DIR__.'/settings.php';

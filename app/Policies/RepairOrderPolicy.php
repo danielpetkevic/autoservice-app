@@ -48,4 +48,12 @@ class RepairOrderPolicy
     {
         return $user->can('repair_orders.delete') && $repairOrder->status === 'cancelled' && $repairOrder->appointment->status === 'cancelled';
     }
+
+    /**
+     * Determine whether the user can pay for the model.
+     */
+    public function pay(User $user, RepairOrder $repairOrder): bool
+    {
+        return $user->can('repair_orders.pay') && $repairOrder->status === 'pending' && $repairOrder->appointment->status === 'completed' && $repairOrder->appointment->user_id === $user->id;
+    }
 }

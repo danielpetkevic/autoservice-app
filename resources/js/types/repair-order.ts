@@ -5,8 +5,9 @@ import type { Service } from './service';
 
 export const repairOrderStatuses = [
     'in_progress',
-    'completed',
     'cancelled',
+    'pending',
+    'completed',
 ] as const;
 
 export type RepairOrderStatus = (typeof repairOrderStatuses)[number];
@@ -29,8 +30,10 @@ export interface RepairOrder {
     services_cost: number;
     parts_cost: number;
     total_cost: number;
+    is_paid: boolean;
     can: {
         update: boolean;
         delete: boolean;
+        pay: boolean;
     };
 }

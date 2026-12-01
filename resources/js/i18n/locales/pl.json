@@ -6,7 +6,8 @@
         "service_categories": "Kategorie usług",
         "parts": "Części",
         "appointments": "Wizyty",
-        "repair_orders": "Zlecenia napraw"
+        "repair_orders": "Zlecenia napraw",
+        "payments": "Płatności"
     },
     "services": {
         "title": "Zarządzanie usługami",
@@ -227,7 +228,8 @@
         "repair_select_services_help": "Wybierz jedną lub kilka usług, które zostały wykonane w ramach zlecenia naprawy.",
         "select_repair_parts_help": "Wybierz jedną lub kilka części, które zostały użyte w ramach zlecenia naprawy.",
         "show_parts": "Dodaj detali",
-        "clear_search": "Wyczyść wyszukiwanie"
+        "clear_search": "Wyczyść wyszukiwanie",
+        "owner": "Właściciel"
     },
     "placeholders": {
         "select_appointment": "Wybierz wizytę",
@@ -254,6 +256,7 @@
         "select_vehicle": "Wybierz pojazd",
         "appointment_notes": "Dodaj notatki lub szczegóły dotyczące wizyty...",
         "select_date": "Wybierz datę i godzinę",
+        "search": "Szukaj...",
         "search_parts": "Wyszukaj części według nazwy lub SKU...",
         "username": "Wpisz swoją nazwę użytkownika"
     },
@@ -298,7 +301,8 @@
         "no_repair_orders": "Nie znaleziono zamówień naprawy.",
         "create_repair_order_empty": "Utwórz zamówienie naprawy, aby śledzić usługę.",
         "add_repair_order": "Dodaj zamówienie naprawy",
-        "no_parts_found": "Nie znaleziono części."
+        "no_parts_found": "Nie znaleziono części.",
+        "no_search_results": "Brak wyników pasujących do wyszukiwania."
     },
     "vehicle": {
         "add_title": "Dodaj nowy pojazd",
@@ -477,6 +481,24 @@
         "add_extra_service": "Dodaj dodatkowe usługi",
         "hide_extra_services": "Ukryj dodatkowe usługi",
         "services_cost": "Koszt usług",
-        "parts_cost": "Koszt detali"
+        "parts_cost": "Koszt detali",
+        "pending": "Oczekuje na płatność"
+    },
+    "payment": {
+        "pay": "Zapłać",
+        "paid": "Opłacone",
+        "unpaid": "Nieopłacone",
+        "cannot": "Zablokowane",
+        "cannot_explanation": "Nie możesz zapłacić za to zlecenie naprawy, ponieważ nie zostało jeszcze ukończone lub wizyta nie została zaznaczona jako zakończona.",
+        "processing": "Przetwarzanie płatności...",
+        "index_description": "Przejrzyj i zarządzaj płatnościami zleceń naprawy.",
+        "no_payments": "Nie znaleziono płatności",
+        "no_payments_description": "Rekordy płatności pojawią się tutaj.",
+        "id": "ID Płatności",
+        "method": "Metoda",
+        "date": "Data",
+        "completed": "Ukończone",
+        "pending": "Oczekujące",
+        "failed": "Nieudane"
     }
 }

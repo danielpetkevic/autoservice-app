@@ -9,6 +9,7 @@ import {
     Wrench,
     Package,
     Engine,
+    CreditCard,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -32,6 +33,7 @@ import { index as services } from '@/routes/services';
 import { useTranslation } from 'react-i18next';
 import { index as appointments } from '@/routes/appointments';
 import { index as repairOrders } from '@/routes/repair_orders';
+import { index as payments } from '@/routes/payments';
 
 type SidebarItem = NavItem & {
     permission?: string;
@@ -88,6 +90,12 @@ export function AppSidebar() {
             href: repairOrders(),
             icon: Engine,
             permission: 'repair_orders.view',
+        },
+        {
+            title: t('navigation.payments'),
+            href: payments(),
+            icon: CreditCard,
+            permission: 'payments.view',
         },
     ];
 

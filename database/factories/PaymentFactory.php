@@ -22,7 +22,7 @@ class PaymentFactory extends Factory
         return [
             'repair_order_id' => 1,
             'amount' => $this->faker->randomFloat(2, 50, 1500),
-            'payment_method' => $status === 'completed'
+            'method' => $status === 'completed'
                 ? $this->faker->randomElement(['cash', 'card', 'bank_transfer'])
                 : null,
             'paid_at' => $status === 'completed'
