@@ -12,6 +12,7 @@ import RepairOrderContent from '@/components/service-associated/cards/repair-ord
 import RepairOrderDetails from '@/components/service-associated/cards/repair-order-details';
 import Masonry, { ResponsiveMasonry } from 'react-responsive-masonry';
 import IndexPage from '@/components/index-page';
+import { repairOrderStatusClasses } from '@/lib/status-classes';
 
 interface Props {
     repairOrders: { data: RepairOrder[] };
@@ -19,6 +20,7 @@ interface Props {
     paragraph: string;
     filters: {
         search: string;
+        status: string;
     };
     isAdmin: boolean;
     can: {
@@ -44,6 +46,16 @@ export default function RepairOrdersIndex({
             search={{
                 value: filters.search,
                 route: repairOrderIndex.url(),
+            }}
+            statusClasses={repairOrderStatusClasses}
+            status={{
+                value: filters.status,
+                options: {
+                    pending: t('common.pending'),
+                    in_progress: t('common.in_progress'),
+                    completed: t('common.completed'),
+                    cancelled: t('common.cancelled'),
+                },
             }}
         >
             {repairOrders.data.length === 0 ? (

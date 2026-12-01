@@ -30,7 +30,7 @@ test('clients access their client dashboard', function () {
     $this->actingAs($client)
         ->get(route('dashboard'))
         ->assertOk()
-        ->assertInertia(fn ($page) => $page->component('client/dashboard'));
+        ->assertInertia(fn ($page) => $page->component('dashboard/client'));
 });
 
 test('a client can view their own vehicle in the vehicle index', function () {
@@ -40,10 +40,11 @@ test('a client can view their own vehicle in the vehicle index', function () {
     $this->actingAs($client)
         ->get(route('vehicles.index'))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('vehicles/index')
-            ->has('vehicles.data', 1)
-            ->where('vehicles.data.0.id', $vehicle->id)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('vehicles/index')
+                ->has('vehicles.data', 1)
+                ->where('vehicles.data.0.id', $vehicle->id)
         );
 });
 
@@ -56,10 +57,11 @@ test('a client only sees their own vehicles in the vehicle index', function () {
     $this->actingAs($otherClient)
         ->get(route('vehicles.index'))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('vehicles/index')
-            ->has('vehicles.data', 1)
-            ->where('vehicles.data.0.id', $otherClientVehicle->id)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('vehicles/index')
+                ->has('vehicles.data', 1)
+                ->where('vehicles.data.0.id', $otherClientVehicle->id)
         );
 });
 
@@ -80,10 +82,11 @@ test('a mechanic can view an assigned repair order with its vehicle', function (
     $this->actingAs($mechanic)
         ->get(route('repair_orders.index'))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('repair_orders/index')
-            ->has('repairOrders.data', 1)
-            ->where('repairOrders.data.0.appointment.vehicle.id', $vehicle->id)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('repair_orders/index')
+                ->has('repairOrders.data', 1)
+                ->where('repairOrders.data.0.appointment.vehicle.id', $vehicle->id)
         );
 });
 

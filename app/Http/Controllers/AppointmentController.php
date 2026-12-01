@@ -23,6 +23,7 @@ class AppointmentController extends Controller
 
         $user = $request->user();
         $search = trim((string) $request->query('search', ''));
+        $status = $request->query('status', 'all');
         $appointmentsQuery = Appointment::query()
             ->with(['vehicle', 'services', 'repairOrder']);
 
@@ -52,6 +53,12 @@ class AppointmentController extends Controller
             });
         });
 
+        $allowedStatuses = ['scheduled', 'completed', 'cancelled'];
+
+        if (is_string($status) && in_array($status, $allowedStatuses, true)) {
+            $appointmentsQuery->where('status', $status);
+        }
+
         $appointments = $appointmentsQuery
             ->orderBy('appointment_at', 'desc')
             ->paginate(12)
@@ -70,7 +77,10 @@ class AppointmentController extends Controller
             'appointments' => $appointments,
             'header' => $header,
             'paragraph' => $paragraph,
-            'filters' => ['search' => $search],
+            'filters' => [
+                'search' => $search,
+                'status' => $status,
+            ],
             'can' => [
                 'create' => Gate::allows('create', Appointment::class),
             ],

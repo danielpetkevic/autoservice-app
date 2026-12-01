@@ -4,11 +4,23 @@ import { Plus, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from './ui/select';
 
 interface SearchOptions {
     value: string;
     route: string;
     placeholder?: string;
+}
+
+interface StatusOptions {
+    value?: string;
+    options: Record<string, string>;
 }
 
 interface IndexPageProps {
@@ -17,6 +29,8 @@ interface IndexPageProps {
     createUrl?: string;
     createLabel?: string;
     search?: SearchOptions;
+    statusClasses?: Record<string, string>;
+    status?: StatusOptions;
     children: ReactNode;
 }
 
@@ -26,6 +40,8 @@ export default function IndexPage({
     createUrl,
     createLabel,
     search,
+    statusClasses,
+    status,
     children,
 }: IndexPageProps) {
     const { t } = useTranslation();
@@ -100,6 +116,24 @@ export default function IndexPage({
         return () => window.removeEventListener('popstate', syncSearchFromUrl);
     }, [searchRoute]);
 
+    const handleStatusChange = (value: string) => {
+        const params = new URLSearchParams(window.location.search);
+
+        if (value === 'all') {
+            params.delete('status');
+        } else {
+            params.set('status', value);
+        }
+
+        params.delete('page');
+
+        router.get(window.location.pathname, Object.fromEntries(params), {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        });
+    };
+
     return (
         <>
             <Head title={t(title)} />
@@ -116,6 +150,33 @@ export default function IndexPage({
                     </div>
 
                     <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+                        {statusClasses && status && (
+                            <Select
+                                value={status.value || 'all'}
+                                onValueChange={handleStatusChange}
+                            >
+                                <SelectTrigger className="w-45">
+                                    <SelectValue />
+                                </SelectTrigger>
+
+                                <SelectContent>
+                                    <SelectItem value="all">
+                                        {t('common.all_statuses')}
+                                    </SelectItem>
+
+                                    {Object.entries(status.options).map(
+                                        ([value, label]) => (
+                                            <SelectItem
+                                                key={value}
+                                                value={value}
+                                            >
+                                                {label}
+                                            </SelectItem>
+                                        ),
+                                    )}
+                                </SelectContent>
+                            </Select>
+                        )}
                         {search && (
                             <div className="relative w-full sm:w-72">
                                 <Search

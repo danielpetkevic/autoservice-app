@@ -23,20 +23,26 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    SidebarRail,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as vehicles } from '@/routes/vehicles';
 import { index as serviceCategories } from '@/routes/service_categories';
 import { index as parts } from '@/routes/parts';
-import type { NavItem } from '@/types';
 import { index as services } from '@/routes/services';
-import { useTranslation } from 'react-i18next';
 import { index as appointments } from '@/routes/appointments';
 import { index as repairOrders } from '@/routes/repair_orders';
 import { index as payments } from '@/routes/payments';
+import type { NavItem } from '@/types';
+import { useTranslation } from 'react-i18next';
 
 type SidebarItem = NavItem & {
     permission?: string;
+};
+
+type SidebarGroup = {
+    title: string;
+    items: SidebarItem[];
 };
 
 type AuthProps = {
@@ -49,55 +55,81 @@ export function AppSidebar() {
     const { auth } = usePage<AuthProps>().props;
     const { t } = useTranslation();
 
-    const mainNavItems: SidebarItem[] = [
+    const navGroups: SidebarGroup[] = [
         {
-            title: t('navigation.dashboard'),
-            href: dashboard(),
-            icon: ChartColumn,
+            title: t('navigation.overview'),
+            items: [
+                {
+                    title: t('navigation.dashboard'),
+                    href: dashboard(),
+                    icon: ChartColumn,
+                },
+                {
+                    title: t('navigation.vehicles'),
+                    href: vehicles(),
+                    icon: Car,
+                    permission: 'vehicles.view',
+                },
+            ],
         },
         {
-            title: t('navigation.vehicles'),
-            href: vehicles(),
-            icon: Car,
-            permission: 'vehicles.view',
+            title: t('navigation.service_operations'),
+            items: [
+                {
+                    title: t('navigation.appointments'),
+                    href: appointments(),
+                    icon: Calendar,
+                    permission: 'appointments.view',
+                },
+                {
+                    title: t('navigation.repair_orders'),
+                    href: repairOrders(),
+                    icon: Engine,
+                    permission: 'repair_orders.view',
+                },
+                {
+                    title: t('navigation.payments'),
+                    href: payments(),
+                    icon: CreditCard,
+                    permission: 'payments.view',
+                },
+            ],
         },
         {
-            title: t('navigation.services'),
-            href: services(),
-            icon: Wrench,
-            permission: 'services.update',
-        },
-        {
-            title: t('navigation.service_categories'),
-            href: serviceCategories(),
-            icon: FolderOpen,
-            permission: 'service_categories.manage',
-        },
-        {
-            title: t('navigation.parts'),
-            href: parts(),
-            icon: Package,
-            permission: 'parts.view',
-        },
-        {
-            title: t('navigation.appointments'),
-            href: appointments(),
-            icon: Calendar,
-            permission: 'appointments.view',
-        },
-        {
-            title: t('navigation.repair_orders'),
-            href: repairOrders(),
-            icon: Engine,
-            permission: 'repair_orders.view',
-        },
-        {
-            title: t('navigation.payments'),
-            href: payments(),
-            icon: CreditCard,
-            permission: 'payments.view',
+            title: t('navigation.catalog'),
+            items: [
+                {
+                    title: t('navigation.services'),
+                    href: services(),
+                    icon: Wrench,
+                    permission: 'services.update',
+                },
+                {
+                    title: t('navigation.service_categories'),
+                    href: serviceCategories(),
+                    icon: FolderOpen,
+                    permission: 'service_categories.manage',
+                },
+                {
+                    title: t('navigation.parts'),
+                    href: parts(),
+                    icon: Package,
+                    permission: 'parts.view',
+                },
+            ],
         },
     ];
+
+    const visibleNavGroups = navGroups
+        .map((group) => ({
+            ...group,
+            items: group.items.filter(
+                (item) =>
+                    !item.permission ||
+                    auth.permissions.includes(item.permission),
+            ),
+        }))
+        .filter((group) => group.items.length > 0);
 
     const footerNavItems: NavItem[] = [
         {
@@ -111,11 +143,6 @@ export function AppSidebar() {
             icon: BookOpen,
         },
     ];
-
-    const visibleNavItems = mainNavItems.filter(
-        (item) =>
-            !item.permission || auth.permissions.includes(item.permission),
-    );
 
     return (
         <Sidebar collapsible="icon" variant="inset">
@@ -132,13 +159,15 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={visibleNavItems} />
+                <NavMain groups={visibleNavGroups} />
             </SidebarContent>
 
             <SidebarFooter>
                 <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>
+
+            <SidebarRail />
         </Sidebar>
     );
 }

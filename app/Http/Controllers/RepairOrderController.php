@@ -28,6 +28,7 @@ class RepairOrderController extends Controller
 
         $user = $request->user();
         $search = trim((string) $request->query('search', ''));
+        $status = $request->query('status', 'all');
         $repairOrders = RepairOrder::query()->with([
             'appointment.vehicle',
             'appointment.services',
@@ -67,6 +68,12 @@ class RepairOrderController extends Controller
             });
         });
 
+        $allowedStatuses = ['pending', 'in_progress', 'completed', 'cancelled'];
+
+        if (is_string($status) && in_array($status, $allowedStatuses, true)) {
+            $repairOrders->where('status', $status);
+        }
+
         return inertia('repair_orders/index', [
             'repairOrders' => $repairOrders->paginate(12)->through(
                 function (RepairOrder $repairOrder) {
@@ -97,7 +104,7 @@ class RepairOrderController extends Controller
             'isAdmin' => $user->hasRole('admin'),
             'header' => $header,
             'paragraph' => $paragraph,
-            'filters' => ['search' => $search],
+            'filters' => ['search' => $search, 'status' => $status],
             'can' => ['create' => Gate::allows('create', RepairOrder::class)],
         ]);
 

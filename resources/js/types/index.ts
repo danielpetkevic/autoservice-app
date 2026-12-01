@@ -9,3 +9,4 @@ export type * from './appointment';
 export type * from './repair-order';
 export type * from './repair-part';
 export type * from './payment';
+export type * from './dashboard';

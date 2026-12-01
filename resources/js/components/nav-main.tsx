@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import {
     SidebarGroup,
     SidebarGroupLabel,
@@ -6,33 +6,65 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { useCurrentUrl } from '@/hooks/use-current-url';
 import type { NavItem } from '@/types';
-import { useTranslation } from 'react-i18next';
 
-export function NavMain({ items }: { items: NavItem[] }) {
-    const { isCurrentUrl } = useCurrentUrl();
-    const { t } = useTranslation();
+interface NavGroup {
+    title: string;
+    items: NavItem[];
+}
+
+interface Props {
+    groups: NavGroup[];
+}
+
+export function NavMain({ groups }: Props) {
+    const page = usePage();
+    const currentPath = page.url.split('?')[0];
 
     return (
-        <SidebarGroup className="px-2 py-0">
-            <SidebarGroupLabel>{t('common.platform')}</SidebarGroupLabel>
-            <SidebarMenu>
-                {items.map((item) => (
-                    <SidebarMenuItem key={item.title}>
-                        <SidebarMenuButton
-                            asChild
-                            isActive={isCurrentUrl(item.href)}
-                            tooltip={{ children: item.title }}
-                        >
-                            <Link href={item.href} prefetch>
-                                {item.icon && <item.icon />}
-                                <span>{item.title}</span>
-                            </Link>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                ))}
-            </SidebarMenu>
-        </SidebarGroup>
+        <>
+            {groups.map((group) => (
+                <SidebarGroup key={group.title}>
+                    <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
+
+                    <SidebarMenu>
+                        {group.items.map((item) => {
+                            const href =
+                                typeof item.href === 'string'
+                                    ? item.href
+                                    : item.href.url;
+
+                            const itemPath = href.split('?')[0];
+                            const isActive = currentPath === itemPath;
+
+                            return (
+                                <SidebarMenuItem key={href}>
+                                    <SidebarMenuButton
+                                        asChild
+                                        isActive={isActive}
+                                        tooltip={item.title}
+                                        className="group/menu-item transition-colors duration-200 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground"
+                                    >
+                                        <Link href={item.href} prefetch>
+                                            {item.icon && (
+                                                <item.icon
+                                                    className={
+                                                        isActive
+                                                            ? 'size-4 text-orange-500'
+                                                            : 'size-4 text-muted-foreground transition-colors group-hover/menu-item:text-foreground'
+                                                    }
+                                                />
+                                            )}
+
+                                            <span>{item.title}</span>
+                                        </Link>
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                            );
+                        })}
+                    </SidebarMenu>
+                </SidebarGroup>
+            ))}
+        </>
     );
 }

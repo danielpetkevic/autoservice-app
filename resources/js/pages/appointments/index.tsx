@@ -10,6 +10,7 @@ import type { Appointment } from '@/types';
 import { useTranslation } from 'react-i18next';
 import AppointmentContent from '@/components/service-associated/cards/appointment-content';
 import IndexPage from '@/components/index-page';
+import { appointmentStatusClasses } from '@/lib/status-classes';
 
 interface Props {
     appointments: { data: Appointment[] };
@@ -17,6 +18,7 @@ interface Props {
     paragraph: string;
     filters: {
         search: string;
+        status?: string;
     };
     can: {
         create: boolean;
@@ -40,6 +42,15 @@ export default function AppointmentsIndex({
             search={{
                 value: filters.search,
                 route: appointmentIndex.url(),
+            }}
+            statusClasses={appointmentStatusClasses}
+            status={{
+                value: filters.status,
+                options: {
+                    scheduled: t('common.scheduled'),
+                    completed: t('common.completed'),
+                    cancelled: t('common.cancelled'),
+                },
             }}
         >
             {appointments.data.length === 0 ? (
