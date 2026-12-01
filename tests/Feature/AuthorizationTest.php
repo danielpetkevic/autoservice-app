@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Vehicle;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia;
 
 uses(RefreshDatabase::class);
 
@@ -32,26 +33,37 @@ test('clients access their client dashboard', function () {
         ->assertInertia(fn ($page) => $page->component('client/dashboard'));
 });
 
-test('a client can view their own vehicle', function () {
+test('a client can view their own vehicle in the vehicle index', function () {
     $client = User::factory()->client()->create();
     $vehicle = Vehicle::factory()->create(['user_id' => $client->id]);
 
     $this->actingAs($client)
-        ->get(route('vehicles.show', $vehicle))
-        ->assertOk();
+        ->get(route('vehicles.index'))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('vehicles/index')
+            ->has('vehicles.data', 1)
+            ->where('vehicles.data.0.id', $vehicle->id)
+        );
 });
 
-test('a client cannot view another clients vehicle', function () {
+test('a client only sees their own vehicles in the vehicle index', function () {
     $owner = User::factory()->client()->create();
     $otherClient = User::factory()->client()->create();
-    $vehicle = Vehicle::factory()->create(['user_id' => $owner->id]);
+    Vehicle::factory()->create(['user_id' => $owner->id]);
+    $otherClientVehicle = Vehicle::factory()->create(['user_id' => $otherClient->id]);
 
     $this->actingAs($otherClient)
-        ->get(route('vehicles.show', $vehicle))
-        ->assertForbidden();
+        ->get(route('vehicles.index'))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('vehicles/index')
+            ->has('vehicles.data', 1)
+            ->where('vehicles.data.0.id', $otherClientVehicle->id)
+        );
 });
 
-test('a mechanic can view a vehicle connected to an assigned repair', function () {
+test('a mechanic can view an assigned repair order with its vehicle', function () {
     $client = User::factory()->client()->create();
     $mechanic = User::factory()->mechanic()->create();
     $vehicle = Vehicle::factory()->create(['user_id' => $client->id]);
@@ -66,8 +78,13 @@ test('a mechanic can view a vehicle connected to an assigned repair', function (
     ]);
 
     $this->actingAs($mechanic)
-        ->get(route('vehicles.show', $vehicle))
-        ->assertOk();
+        ->get(route('repair_orders.index'))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('repair_orders/index')
+            ->has('repairOrders.data', 1)
+            ->where('repairOrders.data.0.appointment.vehicle.id', $vehicle->id)
+        );
 });
 
 test('a mechanic cannot update a vehicle', function () {
@@ -208,10 +225,7 @@ test('a client cannot delete another clients vehicle', function () {
     $this->assertModelExists($vehicle);
 });
 
-test('guests cannot access a vehicle', function () {
-    $owner = User::factory()->client()->create();
-    $vehicle = Vehicle::factory()->create(['user_id' => $owner->id]);
-
-    $this->get(route('vehicles.show', $vehicle))
+test('guests cannot access the vehicle index', function () {
+    $this->get(route('vehicles.index'))
         ->assertRedirect(route('login'));
 });

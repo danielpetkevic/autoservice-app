@@ -5,7 +5,8 @@
         "services": "Services",
         "service_categories": "Service Categories",
         "parts": "Parts",
-        "appointments": "Appointments"
+        "appointments": "Appointments",
+        "repair_orders": "Repair Orders"
     },
     "services": {
         "title": "Service Management",
@@ -61,7 +62,9 @@
         "language": "Language",
         "light": "Light",
         "dark": "Dark",
-        "system": "System"
+        "system": "System",
+        "show_details": "Show details",
+        "hide_details": "Hide details"
     },
     "dashboard": {
         "title": "Dashboard",
@@ -149,9 +152,13 @@
         "use_recovery_code": "login using a recovery code",
         "authentication_description": "Enter the authentication code provided by your authenticator application.",
         "or_you_can": "or you can",
-        "verification_description": "Please verify your email address by clicking on the link we just emailed to you."
+        "verification_description": "Please verify your email address by clicking on the link we just emailed to you.",
+        "username": "Username"
     },
     "forms": {
+        "create_repair_order": "Create Repair Order",
+        "create_repair_order_description": "Link an appointment and assign a mechanic.",
+        "back_to_repair_orders": "Back to Repair Orders",
         "create_part": "Create Part",
         "edit_part": "Edit Part",
         "part_description": "Add a new part to your AutoService inventory.",
@@ -179,7 +186,13 @@
         "create_appointment_button": "Create Appointment",
         "update_appointment": "Update Appointment",
         "update_appointment_description": "Update the details of your scheduled service appointment.",
-        "update_appointment_button": "Update Appointment"
+        "update_appointment_button": "Update Appointment",
+        "edit_repair_order": "Edit Repair Order",
+        "edit_repair_order_description": "Update the details of this repair order.",
+        "update_repair_order": "Submit Changes",
+        "create_vehicle_button": "Create Vehicle",
+        "edit_vehicle_button": "Update Vehicle",
+        "back_to_vehicles": "Back to vehicles"
     },
     "fields": {
         "brand": "Brand",
@@ -209,11 +222,18 @@
         "services": "Services",
         "appointment_at": "Appointment Date and Time",
         "appointment_select_services_help": "Select one or more services you want to perform during the appointment.",
-        "notes": "Notes"
+        "notes": "Notes",
+        "completion_date": "Completion Date",
+        "repair_select_services_help": "Select one or more services you performed during the repair order.",
+        "select_repair_parts_help": "Select one or more parts you used during the repair order.",
+        "show_parts": "Add parts",
+        "clear_search": "Clear search"
     },
     "placeholders": {
+        "select_appointment": "Select an appointment",
+        "select_mechanic": "Select a mechanic",
         "email": "email@example.com",
-        "password": "Password",
+        "password": "Enter your password",
         "full_name": "Full name",
         "category": "Engine Repair",
         "description_category": "Describe the category...",
@@ -226,13 +246,16 @@
         "duration": "60",
         "vehicle_brand": "Toyota",
         "vehicle_model": "Corolla",
+        "vehicle_year": "2020",
         "license_plate": "ABC123",
         "vin": "JTDBR32E720123456",
         "mileage": "150000",
         "passkey_name": "e.g., MacBook Pro, iPhone",
         "select_vehicle": "Select a vehicle",
         "appointment_notes": "Add any notes or special instructions for the appointment...",
-        "select_date": "Select a date and time for the appointment"
+        "select_date": "Select a date and time",
+        "search_parts": "Search parts by name or SKU...",
+        "username": "Enter your username"
     },
     "listings": {
         "parts": "Parts",
@@ -268,17 +291,20 @@
         "add_appointment": "Add Appointment",
         "repair_orders": "Repair Orders",
         "repair_orders_description": "View and manage all repair orders.",
-        "my_repair_orders": "My Repair Orders",
-        "my_repair_orders_description": "View and manage your assigned repair orders.",
+        "repair_orders_mechanic": "Assigned Repair Orders",
+        "repair_orders_mechanic_description": "View and manage your assigned repair orders.",
+        "repair_orders_client": "My Repair Orders",
+        "repair_orders_client_description": "View your repair orders.",
         "no_repair_orders": "No repair orders found.",
         "create_repair_order_empty": "Create a repair order to track a service.",
-        "add_repair_order": "Add Repair Order"
+        "add_repair_order": "Add Repair Order",
+        "no_parts_found": "No parts found."
     },
     "vehicle": {
         "add_title": "Add New Vehicle",
         "add_description": "Enter your vehicle information below.",
         "edit_title": "Edit Vehicle",
-        "edit_description": "Update {{brand}} {{model}} information.",
+        "edit_description": "Update vehicle information.",
         "back_to_vehicles": "Back to vehicles",
         "back_to_vehicle": "Back to vehicle",
         "save": "Save Vehicle",
@@ -287,6 +313,7 @@
         "delete_confirm": "Are you sure you want to delete this vehicle?",
         "delete_vehicle": "Delete Vehicle",
         "details": "Vehicle details and specifications",
+        "owner": "Owner",
         "license_plate": "License Plate",
         "mileage": "Mileage",
         "unit_km": "km",
@@ -356,6 +383,7 @@
         "sku_unique": "This SKU already exists."
     },
     "flash": {
+        "repair_order_created": "Repair order created successfully.",
         "part_created": "Part created successfully.",
         "part_updated": "Part updated successfully.",
         "part_deleted": "Part deleted successfully.",
@@ -377,7 +405,9 @@
         "appointment_deleted": "Appointment deleted successfully.",
         "appointment_status_updated": "Appointment status updated successfully.",
         "appointment_invalid_status": "Invalid appointment status.",
-        "appointment_has_repair_order": "This appointment has a repair order associated with it and cannot be deleted."
+        "appointment_has_repair_order": "This appointment has a repair order associated with it and cannot be deleted.",
+        "repair_order_updated": "Repair order updated successfully.",
+        "repair_order_deleted": "Repair order deleted successfully."
     },
     "appearance": {
         "light": "Light",
@@ -401,7 +431,12 @@
         "cancelled": "Cancelled",
         "no_services": "No services selected",
         "complete": "Complete appointment",
-        "cancel": "Cancel appointment"
+        "cancel": "Cancel appointment",
+        "vehicle": "Vehicle",
+        "services": "Requested Services",
+        "notes": "Notes",
+        "no_notes": "No notes provided",
+        "date": "Appointment Date and Time"
     },
     "inventory": {
         "activate": "Activate",
@@ -414,5 +449,34 @@
         "unit_price": "Unit price",
         "no_description": "No description",
         "duration": "Duration"
+    },
+    "repair_order": {
+        "no_available_appointments": "No appointments available",
+        "no_available_mechanics": "No mechanics available",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "in_progress": "In Progress",
+        "title": "Repair Order",
+        "appointment": "Appointment",
+        "mechanic": "Assigned Mechanic",
+        "start_date": "Start Date",
+        "completion_date": "Completion Date",
+        "diagnosis": "Diagnosis",
+        "repair_notes": "Repair Notes",
+        "no_diagnosis": "No diagnosis yet",
+        "no_repair_notes": "No repair notes yet",
+        "services": "Completed Services",
+        "no_services": "No services completed yet",
+        "parts": "Used Parts",
+        "no_parts": "No parts used yet",
+        "total_cost": "Total Cost",
+        "cancelled_services": "Cancelled Services",
+        "requested_services": "Requested Services",
+        "no_requested_services": "No services requested yet",
+        "additional_services": "Additional Services",
+        "add_extra_service": "Add extra services",
+        "hide_extra_services": "Hide extra services",
+        "services_cost": "Services Cost",
+        "parts_cost": "Parts Cost"
     }
 }

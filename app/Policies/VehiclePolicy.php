@@ -26,10 +26,7 @@ class VehiclePolicy
             return $vehicle->user_id === $user->id;
         }
 
-        return $user->hasRole('mechanic')
-            && $vehicle->appointments()
-                ->whereHas('repairOrder', fn ($query) => $query->where('mechanic_id', $user->id))
-                ->exists();
+        return false;
     }
 
     public function create(User $user): bool

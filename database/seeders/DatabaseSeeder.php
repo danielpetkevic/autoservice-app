@@ -6,13 +6,14 @@ use App\Models\Appointment;
 use App\Models\Part;
 use App\Models\Payment;
 use App\Models\RepairOrder;
-use App\Models\RepairPart;
-use App\Models\RepairService;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\User;
 use App\Models\Vehicle;
+use Database\Factories\ServiceCategoryFactory;
+use Database\Factories\ServiceFactory;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -27,62 +28,125 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RolePermissionSeeder::class);
 
-        $this->seedUser('Admin User', 'admin@example.com', 'admin');
-        $mechanic = $this->seedUser('Mechanic User', 'mechanic@example.com', 'mechanic');
-        $client = $this->seedUser('Customer User', 'client@example.com', 'client');
-        $this->seedUser('Daniel', 'daniel@example.com', 'admin');
-        $this->seedUser('Client 2', 'client2@example.com', 'client');
+        $this->seedUser('Admin User', 'admin@example.com', 'admin', 'admin');
 
-        $categories = ServiceCategory::factory(5)->create();
+        $mechanic = $this->seedUser(
+            'Mechanic User',
+            'mechanic@example.com',
+            'mechanic',
+            'mechanic'
+        );
+
+        $client = $this->seedUser(
+            'Customer User',
+            'client@example.com',
+            'client',
+            'client'
+        );
+
+        $this->seedUser('Daniel', 'daniel@example.com', 'daniel', 'admin');
+        $this->seedUser('Client 2', 'client2@example.com', 'client2', 'client');
+
         $parts = Part::factory(10)->create();
+        $services = $this->seedServiceCatalog();
 
         $vehicles = Vehicle::factory(5)->create([
             'user_id' => $client->id,
         ]);
 
-        $services = Service::factory(10)->create([
-            'category_id' => fn () => $categories->random()->id,
-        ]);
+        foreach ($vehicles as $vehicle) {
+            $isCompleted = fake()->boolean(60);
 
-        $appointments = Appointment::factory(5)->create([
-            'vehicle_id' => fn () => $vehicles->random()->id,
-            'user_id' => $client->id,
-        ]);
+            $appointment = Appointment::factory()->create([
+                'vehicle_id' => $vehicle->id,
+                'user_id' => $vehicle->user_id,
+                'status' => $isCompleted ? 'completed' : 'scheduled',
+            ]);
 
-        foreach ($appointments as $appointment) {
-            $appointment->services()->attach(
-                $services->random(random_int(1, 3))->pluck('id')->all()
+            $appointmentServices = $services->random(
+                random_int(1, max(1, min(3, $services->count())))
             );
-        }
 
-        foreach ($appointments as $appointment) {
+            $appointment->services()->attach(
+                $appointmentServices->modelKeys()
+            );
+
+            if (! $isCompleted) {
+                continue;
+            }
+
             $repairOrder = RepairOrder::factory()->create([
                 'appointment_id' => $appointment->id,
                 'mechanic_id' => $mechanic->id,
             ]);
 
+            $performedServices = $appointmentServices->random(
+                random_int(1, $appointmentServices->count())
+            );
+
+            $repairOrder->services()->attach(
+                $performedServices->modelKeys()
+            );
+
+            $selectedParts = $parts->random(
+                random_int(1, max(1, min(3, $parts->count())))
+            );
+
+            $partsWithQuantity = [];
+
+            foreach ($selectedParts as $part) {
+                $quantity = random_int(
+                    1,
+                    min(2, $part->stock_quantity)
+                );
+
+                $partsWithQuantity[$part->id] = [
+                    'quantity' => $quantity,
+                ];
+
+                $part->decrement('stock_quantity', $quantity);
+                $part->refresh();
+            }
+
+            $repairOrder->parts()->attach($partsWithQuantity);
+
             Payment::factory()->create([
                 'repair_order_id' => $repairOrder->id,
-            ]);
-
-            RepairService::factory()->create([
-                'repair_order_id' => $repairOrder->id,
-                'service_id' => $services->random()->id,
-            ]);
-
-            RepairPart::factory(3)->create([
-                'repair_order_id' => $repairOrder->id,
-                'part_id' => fn () => $parts->random()->id,
             ]);
         }
     }
 
-    private function seedUser(string $name, string $email, string $role): User
+    /**
+     * @return Collection<int, Service>
+     */
+    private function seedServiceCatalog(): Collection
+    {
+        $services = new Collection;
+
+        foreach (ServiceFactory::CATALOG as $categoryName => $definitions) {
+            $category = ServiceCategory::firstOrCreate(
+                ['name' => $categoryName],
+                ['description' => ServiceCategoryFactory::CATALOG[$categoryName]],
+            );
+
+            foreach ($definitions as $definition) {
+                $services->push(Service::updateOrCreate(
+                    ['name' => $definition['name']],
+                    [...$definition, 'category_id' => $category->id],
+                ));
+            }
+        }
+
+        return $services;
+    }
+
+    private function seedUser(string $name, string $email, string $username, string $role): User
     {
         $user = User::firstOrCreate(
             ['email' => $email],
             [
                 'name' => $name,
+                'username' => $username,
                 'email' => $email,
                 'email_verified_at' => now(),
                 'password' => Hash::make('password'),

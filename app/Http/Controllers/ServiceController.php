@@ -113,7 +113,7 @@ class ServiceController extends Controller
 
         if (
             $service->appointments()->exists() ||
-            $service->repairServices()->exists()
+            $service->services()->exists()
         ) {
             return back()->with(
                 'error',

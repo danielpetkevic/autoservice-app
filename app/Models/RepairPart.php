@@ -2,29 +2,18 @@
 
 namespace App\Models;
 
-use Database\Factories\RepairPartFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class RepairPart extends Model
+/**
+ * @property int $quantity
+ */
+#[Table(incrementing: true)]
+class RepairPart extends Pivot
 {
-    /** @use HasFactory<RepairPartFactory> */
-    use HasFactory;
+    protected $table = 'repair_parts';
 
-    /**
-     * @return BelongsTo<Part, $this>
-     */
-    public function part(): BelongsTo
-    {
-        return $this->belongsTo(Part::class);
-    }
-
-    /**
-     * @return BelongsTo<RepairOrder, $this>
-     */
-    public function repairOrder(): BelongsTo
-    {
-        return $this->belongsTo(RepairOrder::class);
-    }
+    protected $casts = [
+        'quantity' => 'integer',
+    ];
 }

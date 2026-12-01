@@ -28,10 +28,11 @@ class RolePermissionSeeder extends Seeder
             'appointments.delete',
 
             // Repair orders
-            'repair-orders.view',
-            'repair-orders.create',
-            'repair-orders.update',
-            'repair-orders.delete',
+            'repair_orders.view',
+            'repair_orders.create',
+            'repair_orders.update',
+            'repair_orders.cancel',
+            'repair_orders.delete',
 
             // Users
             'users.manage',
@@ -80,10 +81,8 @@ class RolePermissionSeeder extends Seeder
 
         // Mechanic
         $mechanic->syncPermissions([
-            'vehicles.view',
-            'appointments.view',
-            'repair-orders.view',
-            'repair-orders.update',
+            'repair_orders.view',
+            'repair_orders.update',
             'service_categories.view',
             'services.viewActive',
             'services.viewInactive',
@@ -101,7 +100,7 @@ class RolePermissionSeeder extends Seeder
             'appointments.create',
             'appointments.update',
             'appointments.cancel',
-            'repair-orders.view',
+            'repair_orders.view',
             'service_categories.view',
             'services.viewActive',
         ]);

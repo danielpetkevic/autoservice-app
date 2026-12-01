@@ -21,6 +21,7 @@ return [
             'regex' => 'validation.sku_format',
             'unique' => 'validation.sku_unique',
         ],
+        'insufficient_stock' => 'Niewystarczająca ilość części w magazynie dla wybranej ilości.',
     ],
     'attributes' => [
         'sku' => 'SKU',

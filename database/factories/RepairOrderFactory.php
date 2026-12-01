@@ -17,7 +17,7 @@ class RepairOrderFactory extends Factory
      */
     public function definition(): array
     {
-        $status = $this->faker->randomElement(['pending', 'in_progress', 'completed', 'cancelled']);
+        $status = $this->faker->randomElement(['in_progress', 'completed', 'cancelled']);
 
         return [
             'appointment_id' => 1,

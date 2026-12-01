@@ -73,7 +73,7 @@ class PartFactory extends Factory
             'sku' => $this->faker->unique()->bothify(strtoupper($partCode).'-#####'),
             'description' => $part['description'],
             'price' => $this->faker->randomFloat(2, $part['price'][0], $part['price'][1]),
-            'stock_quantity' => $this->faker->numberBetween(0, 40),
+            'stock_quantity' => $this->faker->numberBetween(10, 40),
         ];
     }
 }

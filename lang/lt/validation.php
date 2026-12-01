@@ -21,6 +21,7 @@ return [
             'regex' => 'validation.sku_format',
             'unique' => 'validation.sku_unique',
         ],
+        'insufficient_stock' => 'Nepakankamas detalių likutis pasirinktam kiekiui.',
     ],
     'attributes' => [
         'sku' => 'SKU',

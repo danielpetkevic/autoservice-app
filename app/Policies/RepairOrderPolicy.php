@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\RepairOrder;
+use App\Models\User;
+
+class RepairOrderPolicy
+{
+    /**
+     * Determine whether the user can view any models.
+     */
+    public function viewAny(User $user): bool
+    {
+        return $user->can('repair_orders.view');
+    }
+
+    /**
+     * Determine whether the user can create models.
+     */
+    public function create(User $user): bool
+    {
+        return $user->can('repair_orders.create');
+    }
+
+    /**
+     * Determine whether the user can update the model.
+     */
+    public function update(User $user, RepairOrder $repairOrder): bool
+    {
+        if (! $user->can('repair_orders.update')) {
+            return false;
+        }
+        if ($user->hasRole('admin')) {
+            return true;
+        }
+        if ($user->hasRole('mechanic')) {
+            return $repairOrder->mechanic_id === $user->id;
+        }
+
+        return false;
+    }
+
+    /**
+     * Determine whether the user can delete the model.
+     */
+    public function delete(User $user, RepairOrder $repairOrder): bool
+    {
+        return $user->can('repair_orders.delete') && $repairOrder->status === 'cancelled' && $repairOrder->appointment->status === 'cancelled';
+    }
+}

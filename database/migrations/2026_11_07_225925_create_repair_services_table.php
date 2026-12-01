@@ -16,9 +16,7 @@ return new class extends Migration
             $table->timestamps();
             $table->foreignId('repair_order_id')->constrained()->onDelete('cascade');
             $table->foreignId('service_id')->constrained()->onDelete('cascade');
-            $table->integer('quantity')->default(1);
-            $table->decimal('unit_price', 10, 2);
-            $table->text('notes')->nullable();
+            $table->unique(['repair_order_id', 'service_id']);
         });
     }
 

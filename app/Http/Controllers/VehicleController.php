@@ -19,7 +19,13 @@ class VehicleController extends Controller
 
         $user = $request->user();
 
-        $vehicles = Vehicle::query()->with('user');
+        $vehicles = Vehicle::query()->with([
+            'user',
+            'appointments.services',
+            'appointments.repairOrder.mechanic',
+            'appointments.repairOrder.services',
+            'appointments.repairOrder.parts',
+        ]);
 
         if ($user->hasRole('admin')) {
             $header = 'listings.vehicle_management';
@@ -29,14 +35,6 @@ class VehicleController extends Controller
 
             $header = 'listings.vehicles';
             $paragraph = 'listings.vehicles_description';
-        } elseif ($user->hasRole('mechanic')) {
-            $vehicles->whereHas(
-                'appointments.repairOrder',
-                fn ($query) => $query->where('mechanic_id', $user->id)
-            );
-
-            $header = 'listings.assigned_vehicles';
-            $paragraph = 'listings.assigned_vehicles_description';
         } else {
             abort(403);
         }
@@ -51,15 +49,6 @@ class VehicleController extends Controller
             'can' => [
                 'create' => Gate::allows('create', Vehicle::class),
             ],
-        ]);
-    }
-
-    public function show(Vehicle $vehicle): Response
-    {
-        Gate::authorize('view', $vehicle);
-
-        return inertia('vehicles/show', [
-            'vehicle' => new VehicleResource($vehicle->load('user')),
         ]);
     }
 

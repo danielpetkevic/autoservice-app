@@ -5,7 +5,8 @@
         "services": "Paslaugos",
         "service_categories": "Paslaugų kategorijos",
         "parts": "Detalės",
-        "appointments": "Vizitai"
+        "appointments": "Vizitai",
+        "repair_orders": "Remonto užsakymai"
     },
     "services": {
         "title": "Paslaugų valdymas",
@@ -61,7 +62,9 @@
         "language": "Kalba",
         "light": "Šviesi",
         "dark": "Tamsi",
-        "system": "Sistemos"
+        "system": "Sistemos",
+        "show_details": "Rodyti detales",
+        "hide_details": "Slėpti detales"
     },
     "dashboard": {
         "title": "Pultas",
@@ -149,9 +152,13 @@
         "use_recovery_code": "prisijungti naudojant atkūrimo kodą",
         "authentication_description": "Įveskite autentifikavimo kodą iš autentifikatoriaus programėlės.",
         "or_you_can": "arba galite",
-        "verification_description": "Patvirtinkite savo el. pašto adresą spustelėdami laiške gautą nuorodą."
+        "verification_description": "Patvirtinkite savo el. pašto adresą spustelėdami laiške gautą nuorodą.",
+        "username": "Vartotojo vardas"
     },
     "forms": {
+        "create_repair_order": "Sukurti remonto užsakymą",
+        "create_repair_order_description": "Susiekite vizitą ir priskirkite mechaniką.",
+        "back_to_repair_orders": "Grįžti į remonto užsakymus",
         "create_part": "Sukurti detalę",
         "edit_part": "Redaguoti detalę",
         "part_description": "Pridėkite naują detalę į „AutoService“ atsargas.",
@@ -179,7 +186,11 @@
         "create_appointment_button": "Sukurti vizitą",
         "update_appointment": "Atnaujinti vizitą",
         "update_appointment_description": "Atnaujinkite savo suplanuoto techninio aptarnavimo vizito informaciją.",
-        "update_appointment_button": "Atnaujinti vizitą"
+        "update_appointment_button": "Atnaujinti vizitą",
+        "update_repair_order": "Išsaugoti pakeitimus",
+        "create_vehicle_button": "Sukurti transporto priemonę",
+        "edit_vehicle_button": "Atnaujinti transporto priemonę",
+        "back_to_vehicles": "Atgal į transporto priemones"
     },
     "fields": {
         "brand": "Markė",
@@ -209,11 +220,18 @@
         "services": "Paslaugos",
         "appointment_at": "Vizito data ir laikas",
         "appointment_select_services_help": "Pasirinkite vieną ar kelias paslaugas, kurias norite atlikti vizito metu.",
-        "notes": "Pastabos"
+        "notes": "Pastabos",
+        "completion_date": "Užbaigimo data",
+        "repair_select_services_help": "Pasirinkite vieną ar kelias paslaugas, kurias atlikote remonto užsakyme.",
+        "select_repair_parts_help": "Pasirinkite vieną ar kelias detales, kurias naudojote remonto užsakyme.",
+        "show_parts": "Pridėti detales",
+        "clear_search": "Išvalyti paiešką"
     },
     "placeholders": {
+        "select_appointment": "Pasirinkite vizitą",
+        "select_mechanic": "Pasirinkite mechaniką",
         "email": "el.pastas@example.com",
-        "password": "Slaptažodis",
+        "password": "Įveskite savo slaptažodį",
         "full_name": "Vardas ir pavardė",
         "category": "Variklio remontas",
         "description_category": "Aprašykite kategoriją...",
@@ -226,13 +244,18 @@
         "duration": "60",
         "vehicle_brand": "Toyota",
         "vehicle_model": "Corolla",
+        "vehicle_year": "2020",
         "license_plate": "ABC123",
         "vin": "JTDBR32E720123456",
         "mileage": "150000",
         "passkey_name": "pvz., MacBook Pro, iPhone",
         "select_vehicle": "Pasirinkite transporto priemonę",
         "appointment_notes": "Pridėkite bet kokias pastabas ar specialius nurodymus dėl vizito...",
-        "select_date": "Pasirinkite datą ir laiką vizitui"
+        "select_date": "Pasirinkite datą ir laiką",
+        "edit_repair_order": "Redaguoti remonto užsakymą",
+        "edit_repair_order_description": "Atnaujinkite šio remonto užsakymo informaciją.",
+        "search_parts": "Ieškoti detalių pagal pavadinimą ar SKU...",
+        "username": "Įveskite savo vartotojo vardą"
     },
     "listings": {
         "parts": "Detalės",
@@ -268,23 +291,27 @@
         "add_appointment": "Pridėti vizitą",
         "repair_orders": "Remonto užsakymai",
         "repair_orders_description": "Peržiūrėkite ir tvarkykite visus remonto užsakymus.",
-        "my_repair_orders": "Mano remonto užsakymai",
-        "my_repair_orders_description": "Peržiūrėkite ir tvarkykite savo priskirtus remonto užsakymus.",
+        "repair_orders_mechanic": "Priskirti remonto užsakymai",
+        "repair_orders_mechanic_description": "Peržiūrėkite ir tvarkykite savo priskirtus remonto užsakymus.",
+        "repair_orders_client": "Mano remonto užsakymai",
+        "repair_orders_client_description": "Peržiūrėkite savo remonto užsakymus.",
         "no_repair_orders": "Remonto užsakymų nerasta.",
         "create_repair_order_empty": "Sukurkite remonto užsakymą, kad sektumėte paslaugą.",
-        "add_repair_order": "Pridėti remonto užsakymą"
+        "add_repair_order": "Pridėti remonto užsakymą",
+        "no_parts_found": "Detalių nerasta."
     },
     "vehicle": {
         "add_title": "Pridėti naują transporto priemonę",
         "add_description": "Žemiau įveskite savo transporto priemonės informaciją.",
         "edit_title": "Redaguoti transporto priemonę",
-        "edit_description": "Atnaujinkite {{brand}} {{model}} informaciją.",
+        "edit_description": "Atnaujinkite transporto priemonės informaciją.",
         "back_to_vehicles": "Atgal į transporto priemones",
         "back_to_vehicle": "Atgal į transporto priemonę",
         "save": "Išsaugoti transporto priemonę",
         "vin_help": "Įveskite 17 simbolių ilgio transporto priemonės identifikavimo numerį.",
         "vin_short_help": "17 simbolių ilgio transporto priemonės identifikavimo numeris.",
         "details": "Informacija ir transporto priemonės specifikacijos",
+        "owner": "Savininkas",
         "year": "Metai",
         "license_plate": "Valstybinis numeris",
         "vin": "VIN",
@@ -356,6 +383,7 @@
         "sku_unique": "Šis SKU jau naudojamas."
     },
     "flash": {
+        "repair_order_created": "Remonto užsakymas sėkmingai sukurtas.",
         "part_created": "Detalė sukurta sėkmingai.",
         "part_updated": "Detalė atnaujinta sėkmingai.",
         "part_deleted": "Detalė ištrinta sėkmingai.",
@@ -377,7 +405,9 @@
         "appointment_deleted": "Vizita ištrinta sėkmingai.",
         "appointment_status_updated": "Vizitos būsena atnaujinta sėkmingai.",
         "appointment_invalid_status": "Neteisinga vizitos būsena.",
-        "appointment_has_repair_order": "Ši vizita turi susijusį remonto užsakymą ir negali būti ištrinta."
+        "appointment_has_repair_order": "Ši vizita turi susijusį remonto užsakymą ir negali būti ištrinta.",
+        "repair_order_updated": "Remonto užsakymas atnaujintas sėkmingai.",
+        "repair_order_deleted": "Remonto užsakymas ištrintas sėkmingai."
     },
     "appearance": {
         "light": "Šviesi",
@@ -408,11 +438,45 @@
         "cancelled": "Atšaukta",
         "no_services": "Paslaugos nepasirinktos",
         "complete": "Užbaigti vizitą",
-        "cancel": "Atšaukti vizitą"
+        "cancel": "Atšaukti vizitą",
+        "vehicle": "Transporto priemonė",
+        "services": "Užklaustos Paslaugos",
+        "notes": "Užrašai",
+        "no_notes": "Užrašai nepateikti",
+        "date": "Vizitos Data ir Laikas"
     },
     "service": {
         "category_help": "Nebūtina. Pasirinkite kategoriją arba palikite paslaugą be kategorijos.",
         "description_help": "Nebūtina. Aprašykite, ką apima ši paslauga.",
         "active_help": "Aktyvios paslaugos galima užsisakyti."
+    },
+    "repair_order": {
+        "no_available_appointments": "Nėra galimų vizitų",
+        "no_available_mechanics": "Nėra galimų mechanikų",
+        "completed": "Užbaigta",
+        "cancelled": "Atšaukta",
+        "in_progress": "Vykdoma",
+        "title": "Remonto užsakymas",
+        "appointment": "Vizita",
+        "mechanic": "Priskirtas Mechanikas",
+        "start_date": "Pradžios data",
+        "completion_date": "Užbaigimo data",
+        "diagnosis": "Diagnozė",
+        "repair_notes": "Remonto pastabos",
+        "no_diagnosis": "Šiuo metu diagnozė nepateikta.",
+        "no_repair_notes": "Nėra remonto pastabų.",
+        "services": "Užbaigtos Paslaugos",
+        "no_services": "Nėra užbaigtų paslaugų",
+        "parts": "Naudotos Detalės",
+        "no_parts": "Kol kas nėra naudotų detalių",
+        "total_cost": "Iš viso",
+        "cancelled_services": "Atšauktos paslaugos",
+        "requested_services": "Užklaustos Paslaugos",
+        "no_requested_services": "Nėra užklaustų paslaugų",
+        "additional_services": "Papildomos Paslaugos",
+        "add_extra_service": "Pridėti papildomas paslaugas",
+        "hide_extra_services": "Slėpti papildomas paslaugas",
+        "services_cost": "Paslaugų kaina",
+        "parts_cost": "Detalių kaina"
     }
 }

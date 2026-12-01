@@ -6,8 +6,11 @@ use Database\Factories\PartFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * @property-read RepairPart $pivot
+ */
 #[Fillable([
     'name',
     'description',
@@ -21,10 +24,13 @@ class Part extends Model
     use HasFactory;
 
     /**
-     * @return HasMany<RepairPart, $this>
+     * @return BelongsToMany<Part, $this, RepairPart>
      */
-    public function repairParts(): HasMany
+    public function parts(): BelongsToMany
     {
-        return $this->HasMany(RepairPart::class);
+        return $this->belongsToMany(Part::class, 'repair_parts')
+            ->using(RepairPart::class)
+            ->withPivot('quantity')
+            ->withTimestamps();
     }
 }

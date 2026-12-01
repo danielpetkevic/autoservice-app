@@ -60,6 +60,7 @@ export default function PartsIndex({ parts, header, paragraph, can }: Props) {
                                 <ItemCard
                                     editUrl={partEdit.url(part.id)}
                                     deleteUrl={partDestroy.url(part.id)}
+                                    deleteName={part.name}
                                     can={part.can}
                                 >
                                     <PartContent

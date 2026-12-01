@@ -72,6 +72,7 @@ export default function AppointmentsIndex({
                                     deleteUrl={appointmentDestroy.url(
                                         appointment.id,
                                     )}
+                                    deleteName={`${appointment.vehicle.brand} ${appointment.vehicle.model} Appointment`}
                                     can={appointment.can}
                                 >
                                     <AppointmentContent

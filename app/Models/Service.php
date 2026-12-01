@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'description', 'category_id', 'price', 'duration', 'is_active'])]
 class Service extends Model
@@ -33,11 +32,11 @@ class Service extends Model
     }
 
     /**
-     * @return HasMany<RepairService, $this>
+     * @return BelongsToMany<RepairOrder, $this>
      */
-    public function repairServices(): HasMany
+    public function services(): BelongsToMany
     {
-        return $this->hasMany(RepairService::class);
+        return $this->belongsToMany(RepairOrder::class, 'repair_services');
     }
 
     protected function casts(): array

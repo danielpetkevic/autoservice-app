@@ -1,5 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import FormField from '@/components/forms/form-field';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -21,6 +21,7 @@ type Props = {
 
 export default function Login({ status, canResetPassword }: Props) {
     const { t } = useTranslation();
+
     return (
         <>
             <Head title={t('auth.login')} />
@@ -35,48 +36,57 @@ export default function Login({ status, canResetPassword }: Props) {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">{t('auth.email')}</Label>
+                            <FormField
+                                name="username"
+                                label={t('auth.username')}
+                                error={errors.username}
+                                required
+                            >
                                 <Input
-                                    id="email"
-                                    type="email"
-                                    name="email"
+                                    id="username"
+                                    name="username"
+                                    type="text"
                                     required
                                     autoFocus
                                     tabIndex={1}
-                                    autoComplete="email"
-                                    placeholder={t('placeholders.email')}
+                                    autoComplete="username"
+                                    placeholder={t('placeholders.username')}
+                                    aria-invalid={!!errors.username}
                                 />
-                                <InputError message={errors.email} />
-                            </div>
+                            </FormField>
 
-                            <div className="grid gap-2">
-                                <div className="flex items-center">
-                                    <Label htmlFor="password">
-                                        {t('auth.password')}
-                                    </Label>
-                                    {canResetPassword && (
+                            <div className="space-y-2">
+                                <FormField
+                                    name="password"
+                                    label={t('auth.password')}
+                                    error={errors.password}
+                                    required
+                                >
+                                    <PasswordInput
+                                        id="password"
+                                        name="password"
+                                        required
+                                        tabIndex={2}
+                                        autoComplete="current-password"
+                                        placeholder={t('placeholders.password')}
+                                        aria-invalid={!!errors.password}
+                                    />
+                                </FormField>
+
+                                {canResetPassword && (
+                                    <div className="text-right">
                                         <TextLink
                                             href={request()}
-                                            className="ml-auto text-sm"
+                                            className="text-sm"
                                             tabIndex={5}
                                         >
                                             {t('auth.forgot_password')}?
                                         </TextLink>
-                                    )}
-                                </div>
-                                <PasswordInput
-                                    id="password"
-                                    name="password"
-                                    required
-                                    tabIndex={2}
-                                    autoComplete="current-password"
-                                    placeholder={t('placeholders.password')}
-                                />
-                                <InputError message={errors.password} />
+                                    </div>
+                                )}
                             </div>
 
-                            <div className="flex items-center space-x-3">
+                            <div className="flex items-center gap-3">
                                 <Checkbox
                                     id="remember"
                                     name="remember"
@@ -101,7 +111,7 @@ export default function Login({ status, canResetPassword }: Props) {
 
                         <div className="text-center text-sm text-muted-foreground">
                             {t('auth.no_account')}{' '}
-                            <TextLink href={register()} tabIndex={5}>
+                            <TextLink href={register()} tabIndex={6}>
                                 {t('auth.register')}
                             </TextLink>
                         </div>

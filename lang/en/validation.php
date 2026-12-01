@@ -21,6 +21,7 @@ return [
             'regex' => 'validation.sku_format',
             'unique' => 'validation.sku_unique',
         ],
+        'insufficient_stock' => 'Insufficient stock for the selected quantity.',
     ],
     'attributes' => [
         'sku' => 'SKU',

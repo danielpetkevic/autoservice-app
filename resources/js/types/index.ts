@@ -6,3 +6,6 @@ export type * from './service';
 export type * from './vehicle';
 export type * from './part';
 export type * from './appointment';
+export type * from './repair-order';
+export type * from './repair-part';
+export type * from './payment';

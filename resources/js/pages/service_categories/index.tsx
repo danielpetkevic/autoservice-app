@@ -74,6 +74,7 @@ export default function ServiceCategoriesIndex({
                                     deleteUrl={serviceCategoryDestroy.url(
                                         category.id,
                                     )}
+                                    deleteName={category.name}
                                     can={category.can}
                                 >
                                     <CategoryContent item={category} />

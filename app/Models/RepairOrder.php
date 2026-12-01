@@ -3,11 +3,15 @@
 namespace App\Models;
 
 use Database\Factories\RepairOrderFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Fillable(['appointment_id', 'mechanic_id', 'status', 'diagnosis', 'repair_notes', 'start_date', 'completion_date'])]
 class RepairOrder extends Model
 {
     /** @use HasFactory<RepairOrderFactory> */
@@ -22,19 +26,27 @@ class RepairOrder extends Model
     }
 
     /**
-     * @return HasMany<RepairService, $this>
+     * @return BelongsToMany<Service, $this>
      */
-    public function repairServices(): HasMany
+    public function services(): BelongsToMany
     {
-        return $this->hasMany(RepairService::class);
+        return $this->belongsToMany(Service::class, 'repair_services');
     }
 
     /**
-     * @return HasMany<RepairPart, $this>
+     * @return BelongsToMany<Part, $this, RepairPart>
      */
-    public function repairParts(): HasMany
+    public function parts(): BelongsToMany
     {
-        return $this->hasMany(RepairPart::class);
+        return $this->belongsToMany(
+            Part::class,
+            'repair_parts'
+        )
+            ->using(RepairPart::class)
+            ->withPivot([
+                'quantity',
+            ])
+            ->withTimestamps();
     }
 
     /**
@@ -51,5 +63,41 @@ class RepairOrder extends Model
     public function appointment(): BelongsTo
     {
         return $this->belongsTo(Appointment::class);
+    }
+
+    /**
+     * @return Attribute<float, never>
+     */
+    protected function servicesCost(): Attribute
+    {
+        return Attribute::get(
+            fn (): float => (float) $this->services->sum(
+                fn (Service $service) => $service->price
+            )
+        );
+    }
+
+    /**
+     * @return Attribute<float, never>
+     */
+    protected function partsCost(): Attribute
+    {
+        return Attribute::get(
+            fn (): float => (float) $this->parts->sum(
+                fn (Part $part) => $part->price * $part->pivot->quantity
+            )
+        );
+    }
+
+    /**
+     * @return Attribute<float, never>
+     */
+    protected function totalCost(): Attribute
+    {
+        return Attribute::get(
+            fn (): float => (float) (
+                $this->services_cost + $this->parts_cost
+            )
+        );
     }
 }

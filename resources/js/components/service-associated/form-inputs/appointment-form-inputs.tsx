@@ -57,47 +57,47 @@ export default function AppointmentFormInputs({
 
     return (
         <>
-            <FormField
-                name="vehicle_id"
-                label={t('fields.vehicle')}
-                error={errors.vehicle_id}
-                required
-            >
-                <Select value={vehicleId} onValueChange={setVehicleId}>
-                    <SelectTrigger id="vehicle_id" className="w-full">
-                        <SelectValue
-                            placeholder={t('placeholders.select_vehicle')}
-                        />
-                    </SelectTrigger>
-
-                    <SelectContent>
-                        {vehicles.map((vehicle) => (
-                            <SelectItem
-                                key={vehicle.id}
-                                value={String(vehicle.id)}
-                            >
-                                {vehicle.brand} {vehicle.model} (
-                                {vehicle.license_plate})
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
-
-                <input type="hidden" name="vehicle_id" value={vehicleId} />
-            </FormField>
-
-            <FormField
-                name="appointment_at"
-                label={t('fields.appointment_at')}
-                error={errors.appointment_at}
-                required
-            >
-                <DateTimePicker
+            {/* // Vehicle and Appointment Date Inputs */}
+            <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,4fr)]">
+                <FormField
+                    name="vehicle_id"
+                    label={t('fields.vehicle')}
+                    error={errors.vehicle_id}
+                    required
+                >
+                    <Select value={vehicleId} onValueChange={setVehicleId}>
+                        <SelectTrigger id="vehicle_id" className="w-full">
+                            <SelectValue
+                                placeholder={t('placeholders.select_vehicle')}
+                            />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {vehicles.map((vehicle) => (
+                                <SelectItem
+                                    key={vehicle.id}
+                                    value={String(vehicle.id)}
+                                >
+                                    {vehicle.brand} {vehicle.model} (
+                                    {vehicle.license_plate})
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                    <input type="hidden" name="vehicle_id" value={vehicleId} />
+                </FormField>
+                <FormField
                     name="appointment_at"
-                    defaultValue={appointment?.appointment_at}
-                />
-            </FormField>
-
+                    label={t('fields.appointment_at')}
+                    error={errors.appointment_at}
+                    required
+                >
+                    <DateTimePicker
+                        name="appointment_at"
+                        defaultValue={appointment?.appointment_at}
+                    />
+                </FormField>
+            </div>
+            {/* // Services */}
             <FormField
                 name="services"
                 label={t('navigation.services')}
@@ -132,7 +132,7 @@ export default function AppointmentFormInputs({
                     />
                 ))}
             </FormField>
-
+            {/* // Status */}
             {canManage && (
                 <FormField
                     name="status"
@@ -162,7 +162,7 @@ export default function AppointmentFormInputs({
                     <input type="hidden" name="status" value={status} />
                 </FormField>
             )}
-
+            {/* // Notes */}
             <FormField
                 name="notes"
                 label={t('fields.notes')}

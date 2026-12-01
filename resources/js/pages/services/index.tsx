@@ -68,6 +68,7 @@ export default function ServicesIndex({
                                 <ItemCard
                                     editUrl={serviceEdit.url(service.id)}
                                     deleteUrl={serviceDestroy.url(service.id)}
+                                    deleteName={service.name}
                                     can={service.can}
                                 >
                                     <ServiceContent

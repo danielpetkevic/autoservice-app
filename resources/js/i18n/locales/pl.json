@@ -5,7 +5,8 @@
         "services": "Usługi",
         "service_categories": "Kategorie usług",
         "parts": "Części",
-        "appointments": "Wizyty"
+        "appointments": "Wizyty",
+        "repair_orders": "Zlecenia napraw"
     },
     "services": {
         "title": "Zarządzanie usługami",
@@ -61,7 +62,9 @@
         "language": "Język",
         "light": "Jasny",
         "dark": "Ciemny",
-        "system": "Systemowy"
+        "system": "Systemowy",
+        "show_details": "Pokaż szczegóły",
+        "hide_details": "Ukryj szczegóły"
     },
     "dashboard": {
         "title": "Panel",
@@ -149,9 +152,13 @@
         "use_recovery_code": "zaloguj się przy użyciu kodu odzyskiwania",
         "authentication_description": "Wprowadź kod uwierzytelniający z aplikacji uwierzytelniającej.",
         "or_you_can": "lub możesz",
-        "verification_description": "Zweryfikuj adres e-mail, klikając link wysłany w wiadomości."
+        "verification_description": "Zweryfikuj adres e-mail, klikając link wysłany w wiadomości.",
+        "username": "Nazwa użytkownika"
     },
     "forms": {
+        "create_repair_order": "Utwórz zlecenie naprawy",
+        "create_repair_order_description": "Powiąż wizytę i przypisz mechanika.",
+        "back_to_repair_orders": "Wróć do zleceń napraw",
         "create_part": "Utwórz część",
         "edit_part": "Edytuj część",
         "part_description": "Dodaj nową część do magazynu AutoService.",
@@ -179,7 +186,14 @@
         "create_appointment_button": "Utwórz Spotkanie",
         "update_appointment": "Zaktualizuj Spotkanie",
         "update_appointment_description": "Zaktualizuj dane swojego zaplanowanego spotkania serwisowego.",
-        "update_appointment_button": "Zaktualizuj Spotkanie"
+        "update_appointment_button": "Zaktualizuj Spotkanie",
+        "edit_repair_order": "Edytuj Zlecenie Naprawy",
+        "edit_repair_order_description": "Zaktualizuj dane tego zlecenia naprawy.",
+        "completion_date": "Data ukończenia",
+        "update_repair_order": "Zapisz zmiany",
+        "create_vehicle_button": "Utwórz pojazd",
+        "edit_vehicle_button": "Zaktualizuj pojazd",
+        "back_to_vehicles": "Wróć do pojazdów"
     },
     "fields": {
         "brand": "Marka",
@@ -209,11 +223,17 @@
         "services": "Usługi",
         "appointment_at": "Data i godzina wizyty",
         "appointment_select_services_help": "Wybierz jedną lub kilka usług, które chcesz wykonać podczas wizyty.",
-        "notes": "Notatki"
+        "notes": "Notatki",
+        "repair_select_services_help": "Wybierz jedną lub kilka usług, które zostały wykonane w ramach zlecenia naprawy.",
+        "select_repair_parts_help": "Wybierz jedną lub kilka części, które zostały użyte w ramach zlecenia naprawy.",
+        "show_parts": "Dodaj detali",
+        "clear_search": "Wyczyść wyszukiwanie"
     },
     "placeholders": {
+        "select_appointment": "Wybierz wizytę",
+        "select_mechanic": "Wybierz mechanika",
         "email": "email@example.com",
-        "password": "Hasło",
+        "password": "Wpisz hasło",
         "full_name": "Imię i nazwisko",
         "category": "Naprawa silnika",
         "description_category": "Opisz kategorię...",
@@ -226,13 +246,16 @@
         "duration": "60",
         "vehicle_brand": "Toyota",
         "vehicle_model": "Corolla",
+        "vehicle_year": "2020",
         "license_plate": "ABC123",
         "vin": "JTDBR32E720123456",
         "mileage": "150000",
         "passkey_name": "np. MacBook Pro, iPhone",
         "select_vehicle": "Wybierz pojazd",
         "appointment_notes": "Dodaj notatki lub szczegóły dotyczące wizyty...",
-        "select_date": "Wybierz datę i godzinę wizyty"
+        "select_date": "Wybierz datę i godzinę",
+        "search_parts": "Wyszukaj części według nazwy lub SKU...",
+        "username": "Wpisz swoją nazwę użytkownika"
     },
     "listings": {
         "parts": "Części",
@@ -268,23 +291,27 @@
         "add_appointment": "Dodaj wizytę",
         "repair_orders": "Zamówienia naprawy",
         "repair_orders_description": "Przeglądaj i zarządzaj wszystkimi zamówieniami naprawy.",
-        "my_repair_orders": "Moje zamówienia naprawy",
-        "my_repair_orders_description": "Przeglądaj i zarządzaj przypisanymi zamówieniami naprawy.",
+        "repair_orders_mechanic": "Przypisane zamówienia naprawy",
+        "repair_orders_mechanic_description": "Przeglądaj i zarządzaj przypisanymi zamówieniami naprawy.",
+        "repair_orders_client": "Moje zamówienia naprawy",
+        "repair_orders_client_description": "Przeglądaj swoje zamówienia naprawy.",
         "no_repair_orders": "Nie znaleziono zamówień naprawy.",
         "create_repair_order_empty": "Utwórz zamówienie naprawy, aby śledzić usługę.",
-        "add_repair_order": "Dodaj zamówienie naprawy"
+        "add_repair_order": "Dodaj zamówienie naprawy",
+        "no_parts_found": "Nie znaleziono części."
     },
     "vehicle": {
         "add_title": "Dodaj nowy pojazd",
         "add_description": "Wprowadź poniżej informacje o pojazdzie.",
         "edit_title": "Edytuj pojazd",
-        "edit_description": "Zaktualizuj dane pojazdu {{brand}} {{model}}.",
+        "edit_description": "Zaktualizuj dane pojazdu.",
         "back_to_vehicles": "Wróć do pojazdów",
         "back_to_vehicle": "Wróć do pojazdu",
         "save": "Zapisz pojazd",
         "vin_help": "Wprowadź 17-znakowy numer identyfikacyjny pojazdu.",
         "vin_short_help": "17-znakowy numer identyfikacyjny pojazdu.",
         "details": "Szczegóły i specyfikacje pojazdu",
+        "owner": "Właściciel",
         "year": "Rok",
         "license_plate": "Numer rejestracyjny",
         "vin": "VIN",
@@ -356,6 +383,7 @@
         "sku_unique": "Ten SKU jest już używany."
     },
     "flash": {
+        "repair_order_created": "Zlecenie naprawy zostało utworzone.",
         "part_created": "Część utworzona pomyślnie.",
         "part_updated": "Część zaktualizowana pomyślnie.",
         "part_deleted": "Część usunięta pomyślnie.",
@@ -377,7 +405,9 @@
         "appointment_deleted": "Wizyta usunięta pomyślnie.",
         "appointment_status_updated": "Status wizyty zaktualizowany pomyślnie.",
         "appointment_invalid_status": "Nieprawidłowy status wizyty.",
-        "appointment_has_repair_order": "Ta wizyta ma powiązane zlecenie naprawy i nie może zostać usunięta."
+        "appointment_has_repair_order": "Ta wizyta ma powiązane zlecenie naprawy i nie może zostać usunięta.",
+        "repair_order_updated": "Zlecenie naprawy zaktualizowane pomyślnie.",
+        "repair_order_deleted": "Zlecenie naprawy usunięte pomyślnie."
     },
     "appearance": {
         "light": "Jasny",
@@ -408,11 +438,45 @@
         "cancelled": "Anulowana",
         "no_services": "Nie wybrano usług",
         "complete": "Ukończ wizytę",
-        "cancel": "Anuluj wizytę"
+        "cancel": "Anuluj wizytę",
+        "vehicle": "Pojazd",
+        "services": "Zażądane Usługi",
+        "notes": "Uwagi",
+        "no_notes": "Nie podano uwag",
+        "date": "Data i Godzina Wizyty"
     },
     "service": {
         "category_help": "Opcjonalne. Wybierz kategorię lub pozostaw usługę bez kategorii.",
         "description_help": "Opcjonalne. Opisz zakres tej usługi.",
         "active_help": "Aktywne usługi są dostępne do rezerwacji."
+    },
+    "repair_order": {
+        "no_available_appointments": "Brak dostępnych wizyt",
+        "no_available_mechanics": "Brak dostępnych mechaników",
+        "completed": "Ukończono",
+        "cancelled": "Anulowano",
+        "in_progress": "W toku",
+        "title": "Zlecenie naprawy",
+        "appointment": "Wizyta",
+        "mechanic": "Przypisany Mechanik",
+        "start_date": "Data rozpoczęcia",
+        "completion_date": "Data ukończenia",
+        "diagnosis": "Diagnoza",
+        "repair_notes": "Uwagi dotyczące naprawy",
+        "no_diagnosis": "Brak diagnozy na dany moment",
+        "no_repair_notes": "Brak uwag dotyczących naprawy",
+        "services": "Ukończone Usługi",
+        "no_services": "Brak ukończonych usług",
+        "parts": "Użyte Części",
+        "no_parts": "Brak użytych części",
+        "total_cost": "Łączny Koszt",
+        "cancelled_services": "Anulowane Usługi",
+        "requested_services": "Zażądane Usługi",
+        "no_requested_services": "Brak żądanych usług",
+        "additional_services": "Dodatkowe Usługi",
+        "add_extra_service": "Dodaj dodatkowe usługi",
+        "hide_extra_services": "Ukryj dodatkowe usługi",
+        "services_cost": "Koszt usług",
+        "parts_cost": "Koszt detali"
     }
 }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PartController;
+use App\Http\Controllers\RepairOrderController;
 use App\Http\Controllers\ServiceCategoryController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\VehicleController;
@@ -14,7 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
-    Route::resource('vehicles', VehicleController::class);
+    Route::resource('vehicles', VehicleController::class)->except(['show']);
     Route::resource('service_categories', ServiceCategoryController::class)->except(['show']);
     Route::resource('services', ServiceController::class)->except(['show']);
     Route::patch(
@@ -33,6 +34,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         '/appointments/{appointment}/cancel',
         [AppointmentController::class, 'cancelStatus']
     )->name('appointments.cancel-status');
+    Route::resource('repair_orders', RepairOrderController::class)->except(['show']);
 });
 
 require __DIR__.'/settings.php';

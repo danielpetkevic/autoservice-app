@@ -17,6 +17,7 @@ export default function CategoryFormInputs({ errors, category }: Props) {
     const { t } = useTranslation();
     return (
         <>
+            {/* // Name Input */}
             <FormField
                 name="name"
                 label={t('fields.category_name')}
@@ -34,7 +35,7 @@ export default function CategoryFormInputs({ errors, category }: Props) {
                     aria-invalid={!!errors.name}
                 />
             </FormField>
-
+            {/* // Description Input */}
             <FormField
                 name="description"
                 label={t('fields.description')}

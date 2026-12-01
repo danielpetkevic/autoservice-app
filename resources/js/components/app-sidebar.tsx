@@ -8,6 +8,7 @@ import {
     FolderOpen,
     Wrench,
     Package,
+    Engine,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -30,6 +31,7 @@ import type { NavItem } from '@/types';
 import { index as services } from '@/routes/services';
 import { useTranslation } from 'react-i18next';
 import { index as appointments } from '@/routes/appointments';
+import { index as repairOrders } from '@/routes/repair_orders';
 
 type SidebarItem = NavItem & {
     permission?: string;
@@ -80,6 +82,12 @@ export function AppSidebar() {
             href: appointments(),
             icon: Calendar,
             permission: 'appointments.view',
+        },
+        {
+            title: t('navigation.repair_orders'),
+            href: repairOrders(),
+            icon: Engine,
+            permission: 'repair_orders.view',
         },
     ];
 

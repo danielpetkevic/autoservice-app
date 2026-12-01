@@ -6,24 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('repair_parts', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('repair_order_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
+            $table->foreignId('part_id')
+                ->constrained()
+                ->restrictOnDelete();
+
+            $table->unsignedInteger('quantity')->default(1);
+
             $table->timestamps();
-            $table->foreignId('repair_order_id')->constrained()->onDelete('cascade');
-            $table->foreignId('part_id')->constrained()->onDelete('cascade');
-            $table->integer('quantity')->default(1);
-            $table->decimal('unit_price', 10, 2);
+
+            $table->unique(['repair_order_id', 'part_id']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('repair_parts');
