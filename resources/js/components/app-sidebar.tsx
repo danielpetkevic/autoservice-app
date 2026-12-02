@@ -1,6 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
-    BookOpen,
     Calendar,
     FolderGit2,
     ChartColumn,
@@ -11,7 +10,6 @@ import {
     Engine,
     CreditCard,
 } from 'lucide-react';
-import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -134,13 +132,8 @@ export function AppSidebar() {
     const footerNavItems: NavItem[] = [
         {
             title: t('common.repository'),
-            href: 'https://github.com/laravel/react-starter-kit',
+            href: 'https://github.com/danielpetkevic/autoservice-app',
             icon: FolderGit2,
-        },
-        {
-            title: t('common.documentation'),
-            href: 'https://laravel.com/docs/starter-kits#react',
-            icon: BookOpen,
         },
     ];
 
@@ -149,9 +142,14 @@ export function AppSidebar() {
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <SidebarMenuButton size="lg" asChild>
-                            <Link href={dashboard()} prefetch>
-                                <AppLogo />
+                        <SidebarMenuButton size="lg" className="gap-0" asChild>
+                            <Link
+                                href={dashboard()}
+                                prefetch
+                                className="text-xl font-semibold tracking-tight"
+                            >
+                                AutoService
+                                <span className="text-xl text-primary">.</span>
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>

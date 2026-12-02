@@ -1,0 +1,214 @@
+.car-stage {
+    --speed-start: 2s;
+    --speed-duration: 1.7s;
+    width: 100%;
+}
+
+.car-stage:not(.is-ready) .car-art {
+    visibility: hidden;
+}
+
+.car-art {
+    display: block;
+    overflow: visible;
+}
+
+.car-art :is(#Car_x5F_Body, #Windows, #Headlights) path {
+    fill: var(--foreground);
+    fill-opacity: 0;
+    stroke: var(--foreground);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: var(--path-length);
+    stroke-dashoffset: var(--path-length);
+}
+
+.car-art #Headlights path {
+    fill: var(--primary);
+    stroke: var(--primary);
+}
+
+.car-stage.is-ready :is(#Car_x5F_Body, #Headlights) path {
+    animation:
+        draw-path 1.8s ease-in-out forwards,
+        fill-path 0.6s ease-out 1.8s forwards;
+}
+
+.car-stage.is-ready #Windows path {
+    animation:
+        draw-path 1.3s ease-in-out 0.55s forwards,
+        fill-path 0.6s ease-out 1.85s forwards;
+}
+
+@keyframes draw-path {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fill-path {
+    to {
+        fill-opacity: 1;
+    }
+}
+
+.car-art :is(#Front_x5F_Wheel, #Rear_x5F_Wheel) {
+    opacity: 0;
+}
+
+.car-stage.is-ready :is(#Front_x5F_Wheel, #Rear_x5F_Wheel) {
+    animation: fade-in 0.5s ease-out 1.5s forwards;
+}
+
+.car-art :is(#Front_x5F_Wheel_x5F_Vector, #Rear_x5F_Wheel_x5F_Vector) {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.car-art :is(#Front_x5F_Wheel_x5F_Vector, #Rear_x5F_Wheel_x5F_Vector) path {
+    fill: var(--foreground);
+}
+
+.car-stage.is-ready
+    :is(#Front_x5F_Wheel_x5F_Vector, #Rear_x5F_Wheel_x5F_Vector) {
+    animation:
+        wheel-spin var(--speed-duration) ease-in-out var(--speed-start) both,
+        vector-opacity var(--speed-duration) ease-in-out var(--speed-start) both;
+}
+
+.car-art
+    :is(#Front_x5F_Wheel_x5F_Blur, #Rear_x5F_Wheel_x5F_Blur, #Speed_x5F_Lines) {
+    opacity: 0;
+}
+
+.car-art :is(#Front_x5F_Wheel_x5F_Blur, #Rear_x5F_Wheel_x5F_Blur) image {
+    filter: brightness(0) invert(1);
+}
+
+.car-art #Speed_x5F_Lines path {
+    fill: var(--primary);
+}
+
+.car-stage.is-ready
+    :is(#Front_x5F_Wheel_x5F_Blur, #Rear_x5F_Wheel_x5F_Blur, #Speed_x5F_Lines) {
+    animation: speed-opacity var(--speed-duration) ease-in-out
+        var(--speed-start) both;
+}
+
+.car-stage {
+    --speed-start: 2s;
+    --speed-duration: 1.7s;
+    width: 100%;
+    transform-origin: center;
+}
+
+.car-stage.is-ready {
+    animation: car-scale var(--speed-duration) ease-in-out var(--speed-start)
+        both;
+}
+
+@keyframes car-scale {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    40%,
+    65% {
+        transform: scale(1.035);
+    }
+}
+
+@keyframes fade-in {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes wheel-spin {
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+@keyframes vector-opacity {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    40%,
+    65% {
+        opacity: 0.1;
+    }
+}
+
+@keyframes speed-opacity {
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    40%,
+    65% {
+        opacity: 1;
+    }
+}
+
+:is(.welcome-heading, .welcome-subtitle, .welcome-action) {
+    animation: text-reveal 0.7s ease-out both;
+}
+
+.welcome-heading {
+    animation-delay: 3.6s;
+}
+
+.welcome-subtitle {
+    animation-delay: 3.8s;
+}
+
+.welcome-action {
+    animation-delay: 4s;
+}
+
+@keyframes text-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .car-art *,
+    :is(.welcome-heading, .welcome-subtitle, .welcome-action) {
+        animation: none !important;
+    }
+
+    .car-stage:not(.is-ready) .car-art {
+        visibility: visible;
+    }
+
+    .car-art :is(#Car_x5F_Body, #Windows, #Headlights) path {
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+    }
+
+    .car-art :is(#Front_x5F_Wheel, #Rear_x5F_Wheel) {
+        opacity: 1;
+    }
+
+    .car-art
+        :is(
+            #Front_x5F_Wheel_x5F_Blur,
+            #Rear_x5F_Wheel_x5F_Blur,
+            #Speed_x5F_Lines
+        ) {
+        opacity: 0;
+    }
+}

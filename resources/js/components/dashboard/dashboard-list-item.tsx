@@ -17,7 +17,7 @@ export default function DashboardListItem({
         <div className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0 last:pb-0">
             <div className="flex min-w-0 items-center gap-3">
                 {icon && (
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-primary">
                         {icon}
                     </div>
                 )}

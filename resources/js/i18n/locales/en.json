@@ -36,7 +36,7 @@
         "loading": "Loading...",
         "optional": "Optional",
         "current_total": "Current total",
-        "repository": "Repository",
+        "repository": "Project Repository",
         "documentation": "Documentation",
         "platform": "Platform",
         "settings": "Settings",
@@ -126,7 +126,7 @@
         "revenue_description": "Confirmed payments over the last six months"
     },
     "welcome": {
-        "title": "Welcome",
+        "title": "Every detail matters",
         "get_started": "Let's get started",
         "ecosystem": "Laravel has an incredibly rich ecosystem.",
         "suggestion": "We suggest starting with the following.",
@@ -137,7 +137,10 @@
         "repair_orders": "Repair orders",
         "see_details": "See Details",
         "users": "Users",
-        "vehicles_label": "Vehicles"
+        "vehicles_label": "Vehicles",
+        "sign_in": "Sign in",
+        "subtitle": "Precision in service. Simplicity in experience.",
+        "developed_by": "Designed & developed by"
     },
     "auth": {
         "email": "Email address",

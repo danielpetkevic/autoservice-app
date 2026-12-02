@@ -36,7 +36,7 @@
         "loading": "Įkeliama...",
         "optional": "Nebūtina",
         "current_total": "Current total",
-        "repository": "Saugykla",
+        "repository": "Projekto Saugykla",
         "documentation": "Dokumentacija",
         "platform": "Platforma",
         "settings": "Nustatymai",
@@ -126,8 +126,8 @@
         "revenue_description": "Patvirtinti mokėjimai per paskutinius šešis mėnesius"
     },
     "welcome": {
-        "title": "Sveiki",
-        "get_started": "Pradėkime",
+        "title": "Svarbi kiekviena detalė",
+        "get_started": "Pradėti",
         "ecosystem": "Laravel turi nepaprastai turtingą ekosistemą.",
         "suggestion": "Siūlome pradėti nuo šių dalykų.",
         "read": "Perskaitykite",
@@ -137,7 +137,10 @@
         "vehicles_label": "Transporto priemonės",
         "appointments_label": "Vizitai",
         "repair_orders": "Remonto užsakymai",
-        "see_details": "Peržiūrėti informaciją"
+        "see_details": "Peržiūrėti informaciją",
+        "sign_in": "Prisijungti",
+        "subtitle": "Tikslumas aptarnaujant. Paprastumas naudojantis.",
+        "developed_by": "Sukūrė"
     },
     "auth": {
         "email": "El. pašto adresas",

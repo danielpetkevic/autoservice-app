@@ -33,7 +33,7 @@ export default function DashboardStatCard({
                 <div className="flex items-center justify-between gap-3">
                     <CardDescription>{title}</CardDescription>
 
-                    <Icon className="size-4 shrink-0 text-muted-foreground" />
+                    <Icon className="size-4 shrink-0 text-primary" />
                 </div>
 
                 <CardTitle className="text-2xl font-semibold tabular-nums">
