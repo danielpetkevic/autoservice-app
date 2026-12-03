@@ -443,7 +443,8 @@
         "appointment_invalid_status": "Neteisinga vizito būsena.",
         "appointment_has_repair_order": "Ši vizitas turi susijusį remonto užsakymą ir negali būti ištrintas.",
         "repair_order_updated": "Remonto užsakymas atnaujintas sėkmingai.",
-        "repair_order_deleted": "Remonto užsakymas ištrintas sėkmingai."
+        "repair_order_deleted": "Remonto užsakymas ištrintas sėkmingai.",
+        "payment_created": "Mokėjimas sėkmingai apdorotas."
     },
     "appearance": {
         "light": "Šviesi",
@@ -479,7 +480,11 @@
         "services": "Užklaustos Paslaugos",
         "notes": "Užrašai",
         "no_notes": "Užrašai nepateikti",
-        "date": "Vizitos Data ir Laikas"
+        "date": "Vizitos Data ir Laikas",
+        "back_to_appointments": "Atgal į vizitus",
+        "edit_title": "Redaguoti Vizitą",
+        "edit_description": "Atnaujinkite vizito informaciją ir pasirinktas paslaugas.",
+        "submit_label": "Išsaugoti pakeitimus"
     },
     "service": {
         "category_help": "Nebūtina. Pasirinkite kategoriją arba palikite paslaugą be kategorijos.",

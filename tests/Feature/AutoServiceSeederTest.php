@@ -1,42 +1,53 @@
 <?php
 
 use App\Models\Appointment;
+use App\Models\Payment;
+use App\Models\RepairOrder;
 use App\Models\Service;
 use App\Models\User;
 use App\Models\Vehicle;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Database\Factories\ServiceFactory;
 
-uses(RefreshDatabase::class);
+describe('seeded data integrity', function () {
+    test('seeds records with valid relationships', function () {
+        $this->seed();
 
-test('database seeder creates valid AutoService data', function () {
-    $this->seed();
+        expect(User::query()->count())->toBeGreaterThan(0)
+            ->and(Vehicle::query()->count())->toBeGreaterThan(0)
+            ->and(Vehicle::query()->whereDoesntHave('user')->count())->toBe(0)
+            ->and(Appointment::query()
+                ->whereDoesntHave('vehicle')
+                ->orWhereDoesntHave('user')
+                ->count())->toBe(0)
+            ->and(RepairOrder::query()
+                ->whereDoesntHave('appointment')
+                ->orWhereDoesntHave('mechanic')
+                ->count())->toBe(0)
+            ->and(Payment::query()->whereDoesntHave('repairOrder')->count())->toBe(0);
+    });
+});
 
-    expect(User::count())->toBeGreaterThan(0);
-    expect(Vehicle::count())->toBeGreaterThan(0);
+describe('seeded service catalog', function () {
+    test('matches the service definitions and category assignments', function () {
+        $this->seed();
 
-    expect(
-        Vehicle::whereDoesntHave('user')->count()
-    )->toBe(0);
+        $expectedCatalog = collect(ServiceFactory::CATALOG)
+            ->flatMap(fn (array $definitions, string $categoryName) => collect($definitions)
+                ->mapWithKeys(fn (array $definition) => [
+                    $definition['name'] => $categoryName,
+                ]))
+            ->sortKeys()
+            ->all();
 
-    expect(
-        Appointment::whereDoesntHave('vehicle')->count()
-    )->toBe(0);
+        $actualCatalog = Service::query()
+            ->with('serviceCategory')
+            ->get()
+            ->mapWithKeys(fn (Service $service) => [
+                $service->name => $service->serviceCategory?->name,
+            ])
+            ->sortKeys()
+            ->all();
 
-    $catalog = Service::query()->with('serviceCategory')->get();
-
-    expect($catalog)->toHaveCount(10);
-    expect($catalog->mapWithKeys(fn (Service $service) => [
-        $service->name => $service->serviceCategory?->name,
-    ])->sortKeys()->all())->toBe([
-        'Air conditioning service' => 'Diagnostics and air conditioning',
-        'Battery test and replacement' => 'Electrical systems',
-        'Brake pad replacement' => 'Brakes and suspension',
-        'Brake system inspection' => 'Brakes and suspension',
-        'Computer diagnostics' => 'Diagnostics and air conditioning',
-        'Engine oil and filter change' => 'Routine maintenance',
-        'Seasonal vehicle inspection' => 'Routine maintenance',
-        'Suspension inspection' => 'Brakes and suspension',
-        'Timing belt inspection' => 'Engine and transmission',
-        'Wheel alignment' => 'Tires and wheels',
-    ]);
+        expect($actualCatalog)->toBe($expectedCatalog);
+    });
 });

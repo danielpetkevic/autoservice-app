@@ -443,7 +443,8 @@
         "appointment_invalid_status": "Nieprawidłowy status wizyty.",
         "appointment_has_repair_order": "Ta wizyta ma powiązane zlecenie naprawy i nie może zostać usunięta.",
         "repair_order_updated": "Zlecenie naprawy zaktualizowane pomyślnie.",
-        "repair_order_deleted": "Zlecenie naprawy usunięte pomyślnie."
+        "repair_order_deleted": "Zlecenie naprawy usunięte pomyślnie.",
+        "payment_created": "Płatność przetworzona."
     },
     "appearance": {
         "light": "Jasny",
@@ -479,7 +480,11 @@
         "services": "Zażądane Usługi",
         "notes": "Uwagi",
         "no_notes": "Nie podano uwag",
-        "date": "Data i Godzina Wizyty"
+        "date": "Data i Godzina Wizyty",
+        "back_to_appointments": "Powrót do wizyt",
+        "edit_title": "Edytuj Wizytę",
+        "edit_description": "Zaktualizuj szczegóły wizyty i wybrane usługi.",
+        "submit_label": "Zapisz Zmiany"
     },
     "service": {
         "category_help": "Opcjonalne. Wybierz kategorię lub pozostaw usługę bez kategorii.",

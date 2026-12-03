@@ -4,6 +4,7 @@ import type { Appointment, Service, Vehicle } from '@/types';
 import { index, update } from '@/routes/appointments';
 import { Form, Head } from '@inertiajs/react';
 import { CalendarDays } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
     appointment: Appointment;
@@ -18,6 +19,7 @@ export default function AppointmentEdit({
     services,
     canManage,
 }: Props) {
+    const { t } = useTranslation();
     return (
         <>
             <Head title="Edit Appointment" />
@@ -25,12 +27,12 @@ export default function AppointmentEdit({
             <Form {...update.form(appointment.id)}>
                 {({ processing, errors }) => (
                     <FormCard
-                        title="Edit Appointment"
-                        description="Update appointment details and selected services."
+                        title={t('appointment.edit_title')}
+                        description={t('appointment.edit_description')}
                         icon={<CalendarDays className="size-6" />}
                         backUrl={index.url()}
-                        backLabel="Back to appointments"
-                        submitLabel="Save Changes"
+                        backLabel={t('appointment.back_to_appointments')}
+                        submitLabel={t('appointment.submit_label')}
                         processing={processing}
                     >
                         <AppointmentFormInputs

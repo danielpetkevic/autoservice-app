@@ -98,7 +98,7 @@ class VehicleController extends Controller
 
         $vehicle->update($request->validated());
 
-        return redirect()->route('vehicles.show', $vehicle)->with('success', 'flash.vehicle_updated');
+        return redirect()->route('vehicles.index')->with('success', 'flash.vehicle_updated');
     }
 
     public function destroy(Vehicle $vehicle): RedirectResponse

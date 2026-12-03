@@ -443,7 +443,8 @@
         "appointment_invalid_status": "Invalid appointment status.",
         "appointment_has_repair_order": "This appointment has a repair order associated with it and cannot be deleted.",
         "repair_order_updated": "Repair order updated successfully.",
-        "repair_order_deleted": "Repair order deleted successfully."
+        "repair_order_deleted": "Repair order deleted successfully.",
+        "payment_created": "Payment processed successfully."
     },
     "appearance": {
         "light": "Light",
@@ -472,7 +473,11 @@
         "services": "Requested Services",
         "notes": "Notes",
         "no_notes": "No notes provided",
-        "date": "Appointment Date and Time"
+        "date": "Appointment Date and Time",
+        "back_to_appointments": "Back to appointments",
+        "edit_title": "Edit Appointment",
+        "edit_description": "Update appointment details and selected services.",
+        "submit_label": "Save Changes"
     },
     "inventory": {
         "activate": "Activate",
