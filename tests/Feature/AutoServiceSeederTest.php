@@ -7,10 +7,11 @@ use App\Models\Service;
 use App\Models\User;
 use App\Models\Vehicle;
 use Database\Factories\ServiceFactory;
+use Database\Seeders\DemoSeeder;
 
 describe('seeded data integrity', function () {
     test('seeds records with valid relationships', function () {
-        $this->seed();
+        $this->seed(DemoSeeder::class);
 
         expect(User::query()->count())->toBeGreaterThan(0)
             ->and(Vehicle::query()->count())->toBeGreaterThan(0)
@@ -29,7 +30,7 @@ describe('seeded data integrity', function () {
 
 describe('seeded service catalog', function () {
     test('matches the service definitions and category assignments', function () {
-        $this->seed();
+        $this->seed(DemoSeeder::class);
 
         $expectedCatalog = collect(ServiceFactory::CATALOG)
             ->flatMap(fn (array $definitions, string $categoryName) => collect($definitions)
