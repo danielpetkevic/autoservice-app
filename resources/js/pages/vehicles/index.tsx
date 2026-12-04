@@ -1,17 +1,18 @@
-import { Link } from '@inertiajs/react';
+import { Link } from "@inertiajs/react";
 import {
     create as vehicleCreate,
     index as vehicleIndex,
-} from '@/routes/vehicles';
-import { Button } from '@/components/ui/button';
-import type { Vehicle } from '@/types';
-import { useTranslation } from 'react-i18next';
-import IndexPage from '@/components/index-page';
-import ItemCard from '@/components/service-associated/item-card';
-import { edit, destroy } from '@/routes/vehicles';
-import VehicleContent from '@/components/service-associated/cards/vehicle-content';
-import { VehicleDetails } from '@/components/service-associated/cards/vehicle-details';
-import Masonry, { ResponsiveMasonry } from 'react-responsive-masonry';
+} from "@/routes/vehicles";
+import { Button } from "@/components/ui/button";
+import type { Vehicle } from "@/types";
+import { useTranslation } from "react-i18next";
+import IndexPage from "@/components/index-page";
+import ItemCard from "@/components/service-associated/item-card";
+import { edit, destroy } from "@/routes/vehicles";
+import VehicleContent from "@/components/service-associated/cards/vehicle-content";
+import { VehicleDetails } from "@/components/service-associated/cards/vehicle-details";
+import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
+import { Car } from "lucide-react";
 
 interface Props {
     vehicles: {
@@ -47,22 +48,22 @@ export default function VehiclesIndex({
             }}
         >
             {vehicles.data.length === 0 ? (
-                <div className="space-y-4 text-center">
-                    <p className="text-muted-foreground">
-                        {t(
-                            filters.search
-                                ? 'listings.no_search_results'
-                                : 'listings.no_vehicles_found',
+                <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed p-12 text-center">
+                    <Car className="size-10 text-muted-foreground" />
+                    <div className="space-y-1">
+                        <h2 className="font-semibold">
+                            {t(
+                                filters.search
+                                    ? "listings.no_search_results"
+                                    : "listings.no_appointments",
+                            )}
+                        </h2>
+                        {!filters.search && (
+                            <p className="text-sm text-muted-foreground">
+                                {t("listings.create_appointment_empty")}
+                            </p>
                         )}
-                    </p>
-
-                    {can.create && (
-                        <Button variant="outline" asChild>
-                            <Link href={vehicleCreate()}>
-                                {t('listings.add_vehicle')}
-                            </Link>
-                        </Button>
-                    )}
+                    </div>
                 </div>
             ) : vehicles.data.length <= 2 ? (
                 <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">

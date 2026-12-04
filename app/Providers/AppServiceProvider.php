@@ -26,6 +26,10 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         JsonResource::withoutWrapping();
+
+        if (config('demo.enabled')) {
+            config(['mail.default' => 'array']);
+        }
     }
 
     /**

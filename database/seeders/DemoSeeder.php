@@ -14,7 +14,8 @@ use Database\Factories\ServiceFactory;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use LogicException;
 
 class DemoSeeder extends Seeder
@@ -23,30 +24,39 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
-            throw new LogicException('Demo data can only be seeded in local or testing environments.');
+        $expectedDatabase = config('demo.database_name');
+
+        if (! app()->environment(['local', 'testing'])
+            && (! config('demo.enabled')
+                || ! is_string($expectedDatabase)
+                || $expectedDatabase === ''
+                || DB::connection()->getDatabaseName() !== $expectedDatabase)) {
+            throw new LogicException(
+                'Demo data requires demo mode and its explicitly configured database.',
+            );
         }
 
         $this->call(RolePermissionSeeder::class);
 
-        $this->seedUser('Admin User', 'admin@example.com', 'admin', 'admin');
-
+        $accounts = config('demo.accounts');
+        $this->seedUser(
+            $accounts['admin']['name'],
+            $accounts['admin']['email'],
+            $accounts['admin']['username'],
+            'admin',
+        );
         $mechanic = $this->seedUser(
-            'Mechanic User',
-            'mechanic@example.com',
+            $accounts['mechanic']['name'],
+            $accounts['mechanic']['email'],
+            $accounts['mechanic']['username'],
             'mechanic',
-            'mechanic'
         );
-
         $client = $this->seedUser(
-            'Customer User',
-            'client@example.com',
+            $accounts['client']['name'],
+            $accounts['client']['email'],
+            $accounts['client']['username'],
             'client',
-            'client'
         );
-
-        $this->seedUser('Daniel', 'daniel@example.com', 'daniel', 'admin');
-        $this->seedUser('Client 2', 'client2@example.com', 'client2', 'client');
 
         $parts = Part::factory(15)->create();
         $services = $this->seedServiceCatalog();
@@ -204,16 +214,18 @@ class DemoSeeder extends Seeder
 
     private function seedUser(string $name, string $email, string $username, string $role): User
     {
-        $user = User::firstOrCreate(
+        $user = User::updateOrCreate(
             ['email' => $email],
             [
                 'name' => $name,
                 'username' => $username,
-                'email' => $email,
-                'email_verified_at' => now(),
-                'password' => Hash::make('password'),
+                'password' => Str::random(64),
             ],
         );
+
+        $user->forceFill([
+            'email_verified_at' => now(),
+        ])->save();
 
         if (! $user->number) {
             $user->forceFill([
@@ -221,7 +233,7 @@ class DemoSeeder extends Seeder
             ])->save();
         }
 
-        $user->assignRole($role);
+        $user->syncRoles($role);
 
         return $user;
     }
