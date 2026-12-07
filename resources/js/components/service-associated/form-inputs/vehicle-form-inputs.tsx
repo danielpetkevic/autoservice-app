@@ -55,7 +55,6 @@ export default function VehicleFormInputs({
                         type="text"
                         placeholder={t('placeholders.vehicle_model')}
                         required
-                        autoFocus
                         maxLength={255}
                         defaultValue={vehicle?.model ?? ''}
                         aria-invalid={errors.model ? 'true' : 'false'}
@@ -93,7 +92,6 @@ export default function VehicleFormInputs({
                         type="number"
                         placeholder={t('placeholders.vehicle_year')}
                         required
-                        autoFocus
                         maxLength={255}
                         defaultValue={vehicle?.year ?? ''}
                         aria-invalid={errors.year ? 'true' : 'false'}
