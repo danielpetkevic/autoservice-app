@@ -26,11 +26,13 @@ class DemoSeeder extends Seeder
     {
         $expectedDatabase = config('demo.database_name');
 
-        if (! app()->environment(['local', 'testing'])
-            && (! config('demo.enabled')
-                || ! is_string($expectedDatabase)
+        if (
+            !app()->environment(['local', 'testing'])
+            && (!config('demo.enabled')
+                || !is_string($expectedDatabase)
                 || $expectedDatabase === ''
-                || DB::connection()->getDatabaseName() !== $expectedDatabase)) {
+                || DB::connection()->getDatabaseName() !== $expectedDatabase)
+        ) {
             throw new LogicException(
                 'Demo data requires demo mode and its explicitly configured database.',
             );
@@ -121,7 +123,7 @@ class DemoSeeder extends Seeder
             );
 
             $availableParts = $parts->filter(
-                fn (Part $part) => $part->stock_quantity > 0
+                fn(Part $part) => $part->stock_quantity > 0
             );
 
             if ($availableParts->isNotEmpty()) {
@@ -219,7 +221,7 @@ class DemoSeeder extends Seeder
             [
                 'name' => $name,
                 'username' => $username,
-                'password' => Str::random(64),
+                'password' => bcrypt(config('demo.default_password')),
             ],
         );
 
@@ -227,7 +229,7 @@ class DemoSeeder extends Seeder
             'email_verified_at' => now(),
         ])->save();
 
-        if (! $user->number) {
+        if (!$user->number) {
             $user->forceFill([
                 'number' => fake()->unique()->numerify('+370########'),
             ])->save();

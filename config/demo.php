@@ -49,4 +49,5 @@ return [
         'job_batches',
         'failed_jobs',
     ],
+    'default_password' => 'Petkevic!&01',
 ];

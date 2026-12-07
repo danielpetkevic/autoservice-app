@@ -36,7 +36,7 @@ class RolePermissionSeeder extends Seeder
             'repair_orders.pay',
 
             // Users
-            'users.manage',
+            // 'users.manage',
 
             // Service categories
             'service_categories.view',
