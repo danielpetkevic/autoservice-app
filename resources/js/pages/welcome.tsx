@@ -1,25 +1,25 @@
-import { Head, Link } from "@inertiajs/react";
-import { useTranslation } from "react-i18next";
-import { ArrowRight, ArrowUpRight, Globe } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import CarIllustration from "@/components/welcome/car-illustration";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
+import { ArrowRight, ArrowUpRight, Globe } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa6';
+import CarIllustration from '@/components/welcome/car-illustration';
+import { Button } from '@/components/ui/button';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 
 const socials = {
-    github: "https://github.com/danielpetkevic",
-    linkedin: "https://www.linkedin.com/in/daniel-petkevi%C4%8D-492140386/",
+    github: 'https://github.com/danielpetkevic',
+    linkedin: 'https://www.linkedin.com/in/daniel-petkevi%C4%8D-492140386/',
 };
 
 export default function Welcome() {
     const { t, i18n } = useTranslation();
-    const language = i18n.resolvedLanguage?.split("-")[0] ?? "en";
+    const language = i18n.resolvedLanguage?.split('-')[0] ?? 'en';
 
     return (
         <>
@@ -59,8 +59,8 @@ export default function Welcome() {
 
                         <Button variant="ghost" asChild>
                             <Link href="/login">
-                                {t("welcome.sign_in", {
-                                    defaultValue: "Sign in",
+                                {t('welcome.sign_in', {
+                                    defaultValue: 'Sign in',
                                 })}
                                 <ArrowUpRight className="size-4" />
                             </Link>
@@ -75,24 +75,24 @@ export default function Welcome() {
 
                     <div className="shrink-0 space-y-4 text-center">
                         <h1 className="welcome-heading text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-                            {t("welcome.title", {
-                                defaultValue: "Every detail matters",
+                            {t('welcome.title', {
+                                defaultValue: 'Every detail matters',
                             })}
                             <span className="text-primary">.</span>
                         </h1>
 
                         <p className="welcome-subtitle text-sm text-muted-foreground sm:text-base">
-                            {t("welcome.subtitle", {
+                            {t('welcome.subtitle', {
                                 defaultValue:
-                                    "Precision in service. Simplicity in experience.",
+                                    'Precision in service. Simplicity in experience.',
                             })}
                         </p>
 
                         <div className="welcome-action pt-2">
                             <Button size="lg" asChild>
                                 <Link href="/register">
-                                    {t("welcome.get_started", {
-                                        defaultValue: "Get started",
+                                    {t('welcome.get_started', {
+                                        defaultValue: 'Get started',
                                     })}
                                     <ArrowRight className="size-4" />
                                 </Link>
@@ -104,8 +104,8 @@ export default function Welcome() {
                 <footer className="mx-auto flex h-16 w-full max-w-7xl shrink-0 items-center justify-between gap-4 px-6">
                     <div className="flex flex-col gap-1">
                         <span className="text-xs text-muted-foreground">
-                            {t("welcome.developed_by", {
-                                defaultValue: "Designed & developed by",
+                            {t('welcome.developed_by', {
+                                defaultValue: 'Designed & developed by',
                             })}
                         </span>
                         <span className="text-xs font-semibold">

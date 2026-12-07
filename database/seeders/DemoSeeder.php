@@ -15,7 +15,6 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use LogicException;
 
 class DemoSeeder extends Seeder
@@ -27,9 +26,9 @@ class DemoSeeder extends Seeder
         $expectedDatabase = config('demo.database_name');
 
         if (
-            !app()->environment(['local', 'testing'])
-            && (!config('demo.enabled')
-                || !is_string($expectedDatabase)
+            ! app()->environment(['local', 'testing'])
+            && (! config('demo.enabled')
+                || ! is_string($expectedDatabase)
                 || $expectedDatabase === ''
                 || DB::connection()->getDatabaseName() !== $expectedDatabase)
         ) {
@@ -123,7 +122,7 @@ class DemoSeeder extends Seeder
             );
 
             $availableParts = $parts->filter(
-                fn(Part $part) => $part->stock_quantity > 0
+                fn (Part $part) => $part->stock_quantity > 0
             );
 
             if ($availableParts->isNotEmpty()) {
@@ -229,7 +228,7 @@ class DemoSeeder extends Seeder
             'email_verified_at' => now(),
         ])->save();
 
-        if (!$user->number) {
+        if (! $user->number) {
             $user->forceFill([
                 'number' => fake()->unique()->numerify('+370########'),
             ])->save();

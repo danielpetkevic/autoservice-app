@@ -38,6 +38,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'demoMode' => (bool) config('demo.enabled'),
             'auth' => [
                 'user' => $request->user(),
                 'roles' => $request->user()?->getRoleNames()->all() ?? [],

@@ -43,7 +43,7 @@ describe('seeded service catalog', function () {
         $actualCatalog = Service::query()
             ->with('serviceCategory')
             ->get()
-            ->mapWithKeys(fn (Service $service) => [
+            ->mapWithKeys(fn ($service) => [
                 $service->name => $service->serviceCategory?->name,
             ])
             ->sortKeys()

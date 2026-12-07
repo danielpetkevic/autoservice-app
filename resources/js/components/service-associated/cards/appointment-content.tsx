@@ -3,18 +3,18 @@ import {
     CardContent,
     CardTitle,
     CardDescription,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Calendar, Car, Clock3, Wrench } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import type { Appointment } from "@/types/appointment";
-import { Button } from "@/components/ui/button";
-import { Check, X, StickyNote, LoaderCircle } from "lucide-react";
-import { router } from "@inertiajs/react";
-import { useState } from "react";
-import { format } from "date-fns";
-import { enUS, lt, pl } from "date-fns/locale";
-import { appointmentStatusClasses } from "@/lib/status-classes";
+} from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Calendar, Car, Clock3, Wrench } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { Appointment } from '@/types/appointment';
+import { Button } from '@/components/ui/button';
+import { Check, X, StickyNote, LoaderCircle } from 'lucide-react';
+import { router } from '@inertiajs/react';
+import { useState } from 'react';
+import { format } from 'date-fns';
+import { enUS, lt, pl } from 'date-fns/locale';
+import { appointmentStatusClasses } from '@/lib/status-classes';
 
 interface Props {
     item: Appointment;
@@ -33,31 +33,31 @@ export default function AppointmentContent({
 
     const locales = { en: enUS, lt, pl };
 
-    const language = i18n.language.split("-")[0] as keyof typeof locales;
+    const language = i18n.language.split('-')[0] as keyof typeof locales;
     const locale = locales[language] ?? enUS;
 
     const formattedDate = Number.isNaN(date.getTime())
-        ? "—"
-        : format(date, language === "en" ? "do 'of' MMMM, yyyy" : "PPP", {
+        ? '—'
+        : format(date, language === 'en' ? "do 'of' MMMM, yyyy" : 'PPP', {
               locale,
           });
 
     const formattedTime = Number.isNaN(date.getTime())
-        ? "—"
+        ? '—'
         : date.toLocaleTimeString(i18n.language, {
-              hour: "2-digit",
-              minute: "2-digit",
+              hour: '2-digit',
+              minute: '2-digit',
           });
 
     const [processingStatus, setProcessingStatus] = useState<
-        "completed" | "cancelled" | null
+        'completed' | 'cancelled' | null
     >(null);
 
-    const handleStatusComplete = (status: "completed") => {
+    const handleStatusComplete = (status: 'completed') => {
         if (
             !canManage ||
             processingStatus !== null ||
-            item.status !== "scheduled"
+            item.status !== 'scheduled'
         )
             return;
 
@@ -73,11 +73,11 @@ export default function AppointmentContent({
         );
     };
 
-    const handleStatusCancel = (status: "cancelled") => {
+    const handleStatusCancel = (status: 'cancelled') => {
         if (
             !canCancel ||
             processingStatus !== null ||
-            item.status !== "scheduled"
+            item.status !== 'scheduled'
         )
             return;
 
@@ -110,7 +110,7 @@ export default function AppointmentContent({
                             {t(`appointment.${item.status}`)}
                         </span>
 
-                        {canManage && item.status === "scheduled" ? (
+                        {canManage && item.status === 'scheduled' ? (
                             <div className="flex items-center gap-1">
                                 <Button
                                     type="button"
@@ -118,13 +118,13 @@ export default function AppointmentContent({
                                     size="icon-sm"
                                     className="cursor-pointer text-emerald-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-emerald-400"
                                     onClick={() =>
-                                        handleStatusComplete("completed")
+                                        handleStatusComplete('completed')
                                     }
                                     disabled={processingStatus !== null}
-                                    aria-label={t("appointment.complete")}
-                                    title={t("appointment.complete")}
+                                    aria-label={t('appointment.complete')}
+                                    title={t('appointment.complete')}
                                 >
-                                    {processingStatus === "completed" ? (
+                                    {processingStatus === 'completed' ? (
                                         <LoaderCircle className="size-4 animate-spin" />
                                     ) : (
                                         <Check className="size-4" />
@@ -136,13 +136,13 @@ export default function AppointmentContent({
                                     size="icon-sm"
                                     className="cursor-pointer text-destructive hover:bg-destructive/10 hover:text-destructive"
                                     onClick={() =>
-                                        handleStatusCancel("cancelled")
+                                        handleStatusCancel('cancelled')
                                     }
                                     disabled={processingStatus !== null}
-                                    aria-label={t("appointment.cancel")}
-                                    title={t("appointment.cancel")}
+                                    aria-label={t('appointment.cancel')}
+                                    title={t('appointment.cancel')}
                                 >
-                                    {processingStatus === "cancelled" ? (
+                                    {processingStatus === 'cancelled' ? (
                                         <LoaderCircle className="size-4 animate-spin" />
                                     ) : (
                                         <X className="size-4" />
@@ -157,13 +157,13 @@ export default function AppointmentContent({
                                     size="icon-sm"
                                     className="cursor-pointer text-destructive hover:bg-destructive/10 hover:text-destructive"
                                     onClick={() =>
-                                        handleStatusCancel("cancelled")
+                                        handleStatusCancel('cancelled')
                                     }
                                     disabled={processingStatus !== null}
-                                    aria-label={t("appointment.cancel")}
-                                    title={t("appointment.cancel")}
+                                    aria-label={t('appointment.cancel')}
+                                    title={t('appointment.cancel')}
                                 >
-                                    {processingStatus === "cancelled" ? (
+                                    {processingStatus === 'cancelled' ? (
                                         <LoaderCircle className="size-4 animate-spin" />
                                     ) : (
                                         <X className="size-4" />
@@ -179,11 +179,11 @@ export default function AppointmentContent({
                         <div className="flex items-center gap-2 text-muted-foreground">
                             <Car className="size-4 shrink-0" />
                             <span className="text-xs font-medium">
-                                {t("appointment.vehicle")}
+                                {t('appointment.vehicle')}
                             </span>
                         </div>
 
-                        <CardTitle className="text-sm font-semibold truncate">
+                        <CardTitle className="truncate text-sm font-semibold">
                             {item.vehicle.brand} {item.vehicle.model}
                         </CardTitle>
 
@@ -196,7 +196,7 @@ export default function AppointmentContent({
                         <div className="flex items-center gap-2 text-muted-foreground">
                             <Calendar className="size-4 shrink-0" />
                             <span className="text-xs font-medium">
-                                {t("appointment.date")}
+                                {t('appointment.date')}
                             </span>
                         </div>
                         <p className="text-sm font-semibold">{formattedDate}</p>
@@ -214,7 +214,7 @@ export default function AppointmentContent({
                     <div className="flex items-center gap-2">
                         <Wrench className="size-4 text-muted-foreground" />
                         <span className="text-xs text-muted-foreground">
-                            {t("appointment.services")}
+                            {t('appointment.services')}
                         </span>
                     </div>
 
@@ -228,7 +228,7 @@ export default function AppointmentContent({
                         </div>
                     ) : (
                         <p className="text-sm text-muted-foreground">
-                            {t("appointment.no_services")}
+                            {t('appointment.no_services')}
                         </p>
                     )}
                 </div>
@@ -236,7 +236,7 @@ export default function AppointmentContent({
                     <div className="flex items-center gap-2">
                         <StickyNote className="size-4 text-muted-foreground" />
                         <span className="text-xs font-medium text-muted-foreground">
-                            {t("appointment.notes")}
+                            {t('appointment.notes')}
                         </span>
                     </div>
 
@@ -245,7 +245,7 @@ export default function AppointmentContent({
                             item.notes
                         ) : (
                             <span className="text-muted-foreground">
-                                {t("appointment.no_notes")}
+                                {t('appointment.no_notes')}
                             </span>
                         )}
                     </p>

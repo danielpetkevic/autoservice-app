@@ -2,9 +2,9 @@
 
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
+use App\Http\Middleware\PreventDemoAccess;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Support\Facades\Route;
-use App\Http\Middleware\PreventDemoAccess;
 
 Route::middleware(['auth', PreventDemoAccess::class])->group(function () {
     Route::redirect('settings', '/settings/profile');

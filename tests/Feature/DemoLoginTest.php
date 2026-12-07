@@ -15,23 +15,17 @@ beforeEach(function () {
     ]);
 });
 
-test('login screen only advertises demo access when demo mode is enabled', function () {
-    config(['demo.enabled' => false]);
+test('all Inertia pages receive the current demo mode setting', function (bool $enabled) {
+    config(['demo.enabled' => $enabled]);
 
-    $this->get(route('login'))
+    $this->get(route('home'))
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('auth/login')
-            ->where('demoMode', false));
-});
-
-test('login screen advertises demo access when demo mode is enabled', function () {
-    $this->get(route('login'))
-        ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('auth/login')
-            ->where('demoMode', true));
-});
+            ->where('demoMode', $enabled));
+})->with([
+    'disabled' => false,
+    'enabled' => true,
+]);
 
 test('demo mode refuses web access when its database is not explicitly identified', function () {
     config(['demo.database_name' => 'not-the-active-demo-database']);

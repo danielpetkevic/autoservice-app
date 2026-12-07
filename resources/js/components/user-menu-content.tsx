@@ -1,5 +1,5 @@
-import { Link, router } from "@inertiajs/react";
-import { Languages, LogOut, Settings, SunMoon } from "lucide-react";
+import { Link, router, usePage } from '@inertiajs/react';
+import { Languages, LogOut, Settings, SunMoon } from 'lucide-react';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -10,15 +10,15 @@ import {
     DropdownMenuSub,
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
-} from "@/components/ui/dropdown-menu";
-import { UserInfo } from "@/components/user-info";
-import { useMobileNavigation } from "@/hooks/use-mobile-navigation";
-import { logout } from "@/routes";
-import { edit } from "@/routes/profile";
-import type { User } from "@/types";
-import { useTranslation } from "react-i18next";
-import { useAppearance } from "@/hooks/use-appearance";
-import { Monitor, Moon, Sun } from "lucide-react";
+} from '@/components/ui/dropdown-menu';
+import { UserInfo } from '@/components/user-info';
+import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
+import { logout } from '@/routes';
+import { edit } from '@/routes/profile';
+import type { User } from '@/types';
+import { useTranslation } from 'react-i18next';
+import { useAppearance } from '@/hooks/use-appearance';
+import { Monitor, Moon, Sun } from 'lucide-react';
 
 type Props = {
     user: User;
@@ -28,6 +28,7 @@ export function UserMenuContent({ user }: Props) {
     const cleanup = useMobileNavigation();
     const { t, i18n } = useTranslation();
     const { appearance, updateAppearance } = useAppearance();
+    const { demoMode } = usePage().props;
 
     const handleLogout = () => {
         cleanup();
@@ -47,47 +48,51 @@ export function UserMenuContent({ user }: Props) {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
 
-            {/* <DropdownMenuGroup>
-                <DropdownMenuItem asChild>
-                    <Link
-                        className="block w-full cursor-pointer"
-                        href={edit()}
-                        prefetch
-                        onClick={cleanup}
-                    >
-                        <Settings className="mr-2" />
-                        {t('common.settings')}
-                    </Link>
-                </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator /> */}
+            {!demoMode && (
+                <>
+                    <DropdownMenuGroup>
+                        <DropdownMenuItem asChild>
+                            <Link
+                                className="block w-full cursor-pointer"
+                                href={edit()}
+                                prefetch
+                                onClick={cleanup}
+                            >
+                                <Settings className="mr-2" />
+                                {t('common.settings')}
+                            </Link>
+                        </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                </>
+            )}
 
             <DropdownMenuGroup>
                 <DropdownMenuSub>
                     <DropdownMenuSubTrigger className="cursor-pointer">
                         <SunMoon className="mr-2 size-4" />
-                        <span>{t("common.appearance")}</span>
+                        <span>{t('common.appearance')}</span>
                     </DropdownMenuSubTrigger>
                     <DropdownMenuSubContent>
                         <DropdownMenuRadioGroup
                             value={appearance}
                             onValueChange={(value) =>
                                 updateAppearance(
-                                    value as "light" | "dark" | "system",
+                                    value as 'light' | 'dark' | 'system',
                                 )
                             }
                         >
                             <DropdownMenuRadioItem value="light">
                                 <Sun className="mr-2 size-4" />
-                                {t("common.light")}
+                                {t('common.light')}
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="dark">
                                 <Moon className="mr-2 size-4" />
-                                {t("common.dark")}
+                                {t('common.dark')}
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="system">
                                 <Monitor className="mr-2 size-4" />
-                                {t("common.system")}
+                                {t('common.system')}
                             </DropdownMenuRadioItem>
                         </DropdownMenuRadioGroup>
                     </DropdownMenuSubContent>
@@ -95,12 +100,12 @@ export function UserMenuContent({ user }: Props) {
                 <DropdownMenuSub>
                     <DropdownMenuSubTrigger className="cursor-pointer">
                         <Languages className="mr-2 size-4" />
-                        <span>{t("common.language")}</span>
+                        <span>{t('common.language')}</span>
                     </DropdownMenuSubTrigger>
 
                     <DropdownMenuSubContent>
                         <DropdownMenuRadioGroup
-                            value={i18n.resolvedLanguage ?? "en"}
+                            value={i18n.resolvedLanguage ?? 'en'}
                             onValueChange={changeLanguage}
                         >
                             <DropdownMenuRadioItem value="en">
@@ -128,7 +133,7 @@ export function UserMenuContent({ user }: Props) {
                     data-test="logout-button"
                 >
                     <LogOut className="mr-2" />
-                    {t("auth.logout")}
+                    {t('auth.logout')}
                 </Link>
             </DropdownMenuItem>
         </>

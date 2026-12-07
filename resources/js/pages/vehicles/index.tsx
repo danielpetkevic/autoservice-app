@@ -1,18 +1,16 @@
-import { Link } from "@inertiajs/react";
 import {
     create as vehicleCreate,
     index as vehicleIndex,
-} from "@/routes/vehicles";
-import { Button } from "@/components/ui/button";
-import type { Vehicle } from "@/types";
-import { useTranslation } from "react-i18next";
-import IndexPage from "@/components/index-page";
-import ItemCard from "@/components/service-associated/item-card";
-import { edit, destroy } from "@/routes/vehicles";
-import VehicleContent from "@/components/service-associated/cards/vehicle-content";
-import { VehicleDetails } from "@/components/service-associated/cards/vehicle-details";
-import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
-import { Car } from "lucide-react";
+} from '@/routes/vehicles';
+import type { Vehicle } from '@/types';
+import { useTranslation } from 'react-i18next';
+import IndexPage from '@/components/index-page';
+import ItemCard from '@/components/service-associated/item-card';
+import { edit, destroy } from '@/routes/vehicles';
+import VehicleContent from '@/components/service-associated/cards/vehicle-content';
+import { VehicleDetails } from '@/components/service-associated/cards/vehicle-details';
+import Masonry, { ResponsiveMasonry } from 'react-responsive-masonry';
+import { Car } from 'lucide-react';
 
 interface Props {
     vehicles: {
@@ -54,13 +52,13 @@ export default function VehiclesIndex({
                         <h2 className="font-semibold">
                             {t(
                                 filters.search
-                                    ? "listings.no_search_results"
-                                    : "listings.no_appointments",
+                                    ? 'listings.no_search_results'
+                                    : 'listings.no_appointments',
                             )}
                         </h2>
                         {!filters.search && (
                             <p className="text-sm text-muted-foreground">
-                                {t("listings.create_appointment_empty")}
+                                {t('listings.create_appointment_empty')}
                             </p>
                         )}
                     </div>
