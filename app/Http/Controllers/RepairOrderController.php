@@ -278,9 +278,7 @@ class RepairOrderController extends Controller
                 Arr::except($validated, ['services', 'parts'])
             );
 
-            $repairOrder->services()->sync(
-                $validated['services']
-            );
+            $repairOrder->services()->sync($validated['services'] ?? []);
 
             $repairOrder->parts()->sync(
                 $newParts->mapWithKeys(fn ($part) => [

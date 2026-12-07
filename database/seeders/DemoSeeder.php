@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\Vehicle;
 use Database\Factories\ServiceCategoryFactory;
 use Database\Factories\ServiceFactory;
+use Faker\Generator;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
@@ -59,6 +60,7 @@ class DemoSeeder extends Seeder
             'client',
         );
 
+        app(Generator::class)->unique(true);
         $parts = Part::factory()->count(9)->create();
         $services = $this->seedServiceCatalog();
 

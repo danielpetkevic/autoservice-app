@@ -231,11 +231,7 @@ export default function EditRepairOrderInputs({
                         </Select>
                     </FormField>
                 ) : (
-                    <input
-                        type="hidden"
-                        name="status"
-                        value="waiting_payment"
-                    />
+                    <input type="hidden" name="status" value="pending" />
                 )}
             </div>
             {/* // Repair Notes */}
@@ -466,6 +462,7 @@ export default function EditRepairOrderInputs({
                 <DateTimePicker
                     name="start_date"
                     defaultValue={repairOrder.start_date ?? ''}
+                    includeTime={false}
                 />
             </FormField>
             <FormField
@@ -477,6 +474,7 @@ export default function EditRepairOrderInputs({
                 <DateTimePicker
                     name="completion_date"
                     defaultValue={repairOrder.completion_date ?? ''}
+                    includeTime={false}
                 />
             </FormField>
         </>

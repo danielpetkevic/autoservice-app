@@ -22,12 +22,14 @@ interface Props {
     name: string;
     defaultValue?: string;
     disabled?: boolean;
+    includeTime?: boolean;
 }
 
 export default function DateTimePicker({
     name,
     defaultValue = '',
     disabled = false,
+    includeTime = true,
 }: Props) {
     const { t, i18n } = useTranslation();
 
@@ -35,7 +37,13 @@ export default function DateTimePicker({
     const locale =
         locales[i18n.language.split('-')[0] as keyof typeof locales] ?? enUS;
 
-    const initialValue = defaultValue ? new Date(defaultValue) : undefined;
+    const initialValue = defaultValue
+        ? new Date(
+              /^\d{4}-\d{2}-\d{2}$/.test(defaultValue)
+                  ? `${defaultValue}T00:00:00`
+                  : defaultValue,
+          )
+        : undefined;
 
     const [date, setDate] = useState<Date | undefined>(
         initialValue && !Number.isNaN(initialValue.getTime())
@@ -53,12 +61,20 @@ export default function DateTimePicker({
 
     const [open, setOpen] = useState(false);
 
-    const appointmentAt = date
-        ? `${format(date, 'yyyy-MM-dd')}T${hour}:${minute}`
+    const dateValue = date
+        ? includeTime
+            ? `${format(date, 'yyyy-MM-dd')}T${hour}:${minute}`
+            : format(date, 'yyyy-MM-dd')
         : '';
 
     return (
-        <div className="grid gap-3 sm:grid-cols-[1fr_180px]">
+        <div
+            className={
+                includeTime
+                    ? 'grid gap-3 sm:grid-cols-[1fr_180px]'
+                    : 'grid gap-3'
+            }
+        >
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
                     <Button
@@ -98,50 +114,55 @@ export default function DateTimePicker({
                 </PopoverContent>
             </Popover>
 
-            <div className="relative">
-                <div className="grid grid-cols-2 gap-2">
-                    <Select value={hour} onValueChange={setHour}>
-                        <SelectTrigger className="w-full">
-                            <SelectValue placeholder="HH" />
-                        </SelectTrigger>
+            {includeTime && (
+                <div className="relative">
+                    <div className="grid grid-cols-2 gap-2">
+                        <Select value={hour} onValueChange={setHour}>
+                            <SelectTrigger className="w-full">
+                                <SelectValue placeholder="HH" />
+                            </SelectTrigger>
 
-                        <SelectContent>
-                            {Array.from({ length: 24 }, (_, index) => {
-                                const value = String(index).padStart(2, '0');
+                            <SelectContent>
+                                {Array.from({ length: 24 }, (_, index) => {
+                                    const value = String(index).padStart(
+                                        2,
+                                        '0',
+                                    );
 
-                                return (
-                                    <SelectItem key={value} value={value}>
-                                        {value}
-                                    </SelectItem>
-                                );
-                            })}
-                        </SelectContent>
-                    </Select>
+                                    return (
+                                        <SelectItem key={value} value={value}>
+                                            {value}
+                                        </SelectItem>
+                                    );
+                                })}
+                            </SelectContent>
+                        </Select>
 
-                    <Select value={minute} onValueChange={setMinute}>
-                        <SelectTrigger className="w-full">
-                            <SelectValue placeholder="MM" />
-                        </SelectTrigger>
+                        <Select value={minute} onValueChange={setMinute}>
+                            <SelectTrigger className="w-full">
+                                <SelectValue placeholder="MM" />
+                            </SelectTrigger>
 
-                        <SelectContent>
-                            {Array.from({ length: 12 }, (_, index) => {
-                                const value = String(index * 5).padStart(
-                                    2,
-                                    '0',
-                                );
+                            <SelectContent>
+                                {Array.from({ length: 12 }, (_, index) => {
+                                    const value = String(index * 5).padStart(
+                                        2,
+                                        '0',
+                                    );
 
-                                return (
-                                    <SelectItem key={value} value={value}>
-                                        {value}
-                                    </SelectItem>
-                                );
-                            })}
-                        </SelectContent>
-                    </Select>
+                                    return (
+                                        <SelectItem key={value} value={value}>
+                                            {value}
+                                        </SelectItem>
+                                    );
+                                })}
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </div>
-            </div>
+            )}
 
-            <input type="hidden" name={name} value={appointmentAt} />
+            <input type="hidden" name={name} value={dateValue} />
         </div>
     );
 }

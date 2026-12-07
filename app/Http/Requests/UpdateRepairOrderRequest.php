@@ -44,7 +44,7 @@ class UpdateRepairOrderRequest extends FormRequest
                 Rule::when($this->filled('start_date'), 'after_or_equal:start_date'),
             ],
             'services' => [
-                'required',
+                'sometimes',
                 'array',
             ],
 
@@ -56,7 +56,7 @@ class UpdateRepairOrderRequest extends FormRequest
             ],
 
             'parts' => [
-                'required',
+                'sometimes',
                 'array',
             ],
             'parts.*' => [

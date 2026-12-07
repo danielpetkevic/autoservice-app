@@ -188,6 +188,7 @@ describe('repair order updates', function () {
                     ['part_id' => $part->id, 'quantity' => 4],
                 ],
             ])
+            ->assertSessionHasNoErrors()
             ->assertRedirect(route('repair_orders.index'));
 
         $this->assertDatabaseHas('repair_orders', [
@@ -212,6 +213,41 @@ describe('repair order updates', function () {
             'repair_order_id' => $repairOrder->id,
             'service_id' => $newService->id,
         ]);
+    });
+
+    test('assigned mechanics can update repair orders without optional services or parts', function () {
+        $mechanic = User::factory()->mechanic()->create();
+        $client = User::factory()->client()->create();
+        $vehicle = Vehicle::factory()->for($client)->create();
+        $appointment = Appointment::factory()->for($client)->for($vehicle)->create();
+        $repairOrder = RepairOrder::factory()
+            ->for($appointment)
+            ->for($mechanic, 'mechanic')
+            ->create([
+                'status' => 'in_progress',
+                'start_date' => '2026-12-01',
+            ]);
+
+        $this->actingAs($mechanic)
+            ->put(route('repair_orders.update', $repairOrder), [
+                'appointment_id' => $appointment->id,
+                'mechanic_id' => $mechanic->id,
+                'status' => $repairOrder->status,
+                'diagnosis' => 'Inspection completed',
+                'start_date' => '2026-12-02',
+                'completion_date' => null,
+            ])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('repair_orders.index'));
+
+        $this->assertDatabaseHas('repair_orders', [
+            'id' => $repairOrder->id,
+            'status' => 'in_progress',
+            'diagnosis' => 'Inspection completed',
+            'start_date' => '2026-12-02',
+        ]);
+        $this->assertDatabaseCount('repair_services', 0);
+        $this->assertDatabaseCount('repair_parts', 0);
     });
 
     test('repair orders cannot be completed without payment', function () {

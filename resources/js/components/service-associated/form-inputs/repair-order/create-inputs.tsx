@@ -116,7 +116,7 @@ export default function CreateRepairOrderInputs({
                 error={errors.start_date}
                 required
             >
-                <DateTimePicker name="start_date" />
+                <DateTimePicker name="start_date" includeTime={false} />
             </FormField>
         </>
     );
