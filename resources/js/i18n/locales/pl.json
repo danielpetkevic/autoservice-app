@@ -73,7 +73,7 @@
         "scheduled": "Zaplanowane",
         "completed": "Ukończone",
         "cancelled": "Anulowane",
-        "pending": "Oczekujące",
+        "pending": "Oczekujące na płatność",
         "in_progress": "W toku"
     },
     "dashboard": {

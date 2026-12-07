@@ -59,7 +59,7 @@ class DemoSeeder extends Seeder
             'client',
         );
 
-        $parts = Part::factory(15)->create();
+        $parts = Part::factory()->count(9)->create();
         $services = $this->seedServiceCatalog();
 
         if ($services->isEmpty()) {

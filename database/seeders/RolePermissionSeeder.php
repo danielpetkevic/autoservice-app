@@ -34,6 +34,7 @@ class RolePermissionSeeder extends Seeder
             'repair_orders.cancel',
             'repair_orders.delete',
             'repair_orders.pay',
+            'repair_orders.manage',
 
             // Users
             // 'users.manage',

@@ -73,7 +73,7 @@
         "scheduled": "Suplanuota",
         "completed": "Užbaigta",
         "cancelled": "Atšaukta",
-        "pending": "Laukia",
+        "pending": "Laukia mokėjimo",
         "in_progress": "Vykdoma"
     },
     "dashboard": {

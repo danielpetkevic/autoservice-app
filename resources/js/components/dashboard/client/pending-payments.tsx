@@ -23,7 +23,11 @@ export default function PendingPayments({ payments, totalCount }: Props) {
         <DashboardSection
             title={t('dashboard.awaiting_payment')}
             description={t('dashboard.awaiting_description')}
-            href={repairOrdersIndex.url()}
+            href={repairOrdersIndex.url({
+                query: {
+                    status: 'pending',
+                },
+            })}
             action={<Badge variant="secondary">{totalCount}</Badge>}
         >
             {payments.length === 0 ? (

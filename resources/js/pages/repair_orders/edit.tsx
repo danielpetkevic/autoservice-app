@@ -15,6 +15,7 @@ export default function RepairOrderEdit({
     mechanics,
     services,
     parts,
+    canManage,
 }: Props) {
     const { t } = useTranslation();
 
@@ -40,6 +41,7 @@ export default function RepairOrderEdit({
                             errors={errors}
                             services={services}
                             parts={parts}
+                            canManage={canManage}
                         />
                     </FormCard>
                 )}

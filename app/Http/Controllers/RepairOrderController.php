@@ -185,6 +185,7 @@ class RepairOrderController extends Controller
                 ->get(['id', 'name']),
             'services' => $services,
             'parts' => $parts,
+            'canManage' => Gate::allows('manage', $repairOrder),
         ]);
     }
 

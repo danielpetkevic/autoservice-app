@@ -28,6 +28,7 @@ export interface EditRepairOrderInputsProps {
     mechanics: NonNullable<RepairOrder['mechanic']>[];
     services: Service[];
     parts: Pick<Part, 'id' | 'name' | 'stock_quantity'>[];
+    canManage: boolean;
     errors: Record<string, string | undefined>;
 }
 
@@ -39,6 +40,7 @@ export default function EditRepairOrderInputs({
     mechanics,
     services,
     parts,
+    canManage,
     errors,
 }: EditRepairOrderInputsProps) {
     const { t, i18n } = useTranslation();
@@ -187,43 +189,54 @@ export default function EditRepairOrderInputs({
                         aria-invalid={!!errors.diagnosis}
                     />
                 </FormField>
-                <FormField
-                    name="status"
-                    label={t('fields.status')}
-                    error={errors.status}
-                    required
-                >
-                    <Select
+                {canManage ? (
+                    <FormField
                         name="status"
-                        value={status}
-                        onValueChange={(value) => {
-                            const nextStatus = repairOrderStatuses.find(
-                                (option) => option === value,
-                            );
-                            if (nextStatus !== undefined) {
-                                setStatus(nextStatus);
-                            }
-                        }}
+                        label={t('fields.status')}
+                        error={errors.status}
+                        required
                     >
-                        <SelectTrigger
-                            id="status"
-                            className="w-full"
-                            aria-invalid={!!errors.status}
+                        <Select
+                            name="status"
+                            value={status}
+                            onValueChange={(value) => {
+                                const nextStatus = repairOrderStatuses.find(
+                                    (option) => option === value,
+                                );
+                                if (nextStatus !== undefined) {
+                                    setStatus(nextStatus);
+                                }
+                            }}
                         >
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {repairOrderStatuses.map(
-                                (value) =>
-                                    value !== 'completed' && (
-                                        <SelectItem key={value} value={value}>
-                                            {t(`repair_order.${value}`)}
-                                        </SelectItem>
-                                    ),
-                            )}
-                        </SelectContent>
-                    </Select>
-                </FormField>
+                            <SelectTrigger
+                                id="status"
+                                className="w-full"
+                                aria-invalid={!!errors.status}
+                            >
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {repairOrderStatuses.map(
+                                    (value) =>
+                                        value !== 'completed' && (
+                                            <SelectItem
+                                                key={value}
+                                                value={value}
+                                            >
+                                                {t(`repair_order.${value}`)}
+                                            </SelectItem>
+                                        ),
+                                )}
+                            </SelectContent>
+                        </Select>
+                    </FormField>
+                ) : (
+                    <input
+                        type="hidden"
+                        name="status"
+                        value="waiting_payment"
+                    />
+                )}
             </div>
             {/* // Repair Notes */}
             <FormField

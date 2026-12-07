@@ -56,4 +56,12 @@ class RepairOrderPolicy
     {
         return $user->can('repair_orders.pay') && $repairOrder->status === 'pending' && $repairOrder->appointment->status === 'completed' && $repairOrder->appointment->user_id === $user->id;
     }
+
+    /**
+     * Determine whether the user can manage the model.
+     */
+    public function manage(User $user, RepairOrder $repairOrder): bool
+    {
+        return $user->can('repair_orders.manage');
+    }
 }

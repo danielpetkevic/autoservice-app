@@ -17,7 +17,11 @@ export default function ActiveRepairs({ repairs }: Props) {
         <DashboardSection
             title={t('dashboard.my_active_repairs')}
             description={t('dashboard.my_active_repairs_description')}
-            href={repairOrdersIndex.url()}
+            href={repairOrdersIndex.url({
+                query: {
+                    status: 'in_progress',
+                },
+            })}
         >
             {repairs.length === 0 ? (
                 <p className="py-8 text-center text-sm text-muted-foreground">

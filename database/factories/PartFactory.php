@@ -65,12 +65,12 @@ class PartFactory extends Factory
             ],
         ];
 
-        $partCode = $this->faker->randomElement(array_keys($parts));
+        $partCode = $this->faker->unique()->randomElement(array_keys($parts));
         $part = $parts[$partCode];
 
         return [
             'name' => $part['name'],
-            'sku' => $this->faker->unique()->bothify(strtoupper($partCode).'-#####'),
+            'sku' => strtoupper($partCode),
             'description' => $part['description'],
             'price' => $this->faker->randomFloat(2, $part['price'][0], $part['price'][1]),
             'stock_quantity' => $this->faker->numberBetween(10, 40),
