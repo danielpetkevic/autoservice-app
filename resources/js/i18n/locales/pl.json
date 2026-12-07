@@ -479,7 +479,7 @@
         "completed": "Pojazd przyjęty",
         "cancelled": "Anulowana",
         "no_services": "Nie wybrano usług",
-        "complete": "Ukończ wizytę",
+        "complete": "Potwierdź przyjęcie pojazdu",
         "cancel": "Anuluj wizytę",
         "vehicle": "Pojazd",
         "services": "Zażądane Usługi",

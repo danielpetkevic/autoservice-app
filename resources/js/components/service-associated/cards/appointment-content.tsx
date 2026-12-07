@@ -15,6 +15,11 @@ import { useState } from 'react';
 import { format } from 'date-fns';
 import { enUS, lt, pl } from 'date-fns/locale';
 import { appointmentStatusClasses } from '@/lib/status-classes';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 interface Props {
     item: Appointment;
@@ -112,63 +117,91 @@ export default function AppointmentContent({
 
                         {canManage && item.status === 'scheduled' ? (
                             <div className="flex items-center gap-1">
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="icon-sm"
-                                    className="cursor-pointer text-emerald-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-emerald-400"
-                                    onClick={() =>
-                                        handleStatusComplete('completed')
-                                    }
-                                    disabled={processingStatus !== null}
-                                    aria-label={t('appointment.complete')}
-                                    title={t('appointment.complete')}
-                                >
-                                    {processingStatus === 'completed' ? (
-                                        <LoaderCircle className="size-4 animate-spin" />
-                                    ) : (
-                                        <Check className="size-4" />
-                                    )}
-                                </Button>
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="icon-sm"
-                                    className="cursor-pointer text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                    onClick={() =>
-                                        handleStatusCancel('cancelled')
-                                    }
-                                    disabled={processingStatus !== null}
-                                    aria-label={t('appointment.cancel')}
-                                    title={t('appointment.cancel')}
-                                >
-                                    {processingStatus === 'cancelled' ? (
-                                        <LoaderCircle className="size-4 animate-spin" />
-                                    ) : (
-                                        <X className="size-4" />
-                                    )}
-                                </Button>
+                                <Tooltip>
+                                    <TooltipContent>
+                                        <p>{t('appointment.complete')}</p>
+                                    </TooltipContent>
+                                    <TooltipTrigger>
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            size="icon-sm"
+                                            className="cursor-pointer text-emerald-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-emerald-400"
+                                            onClick={() =>
+                                                handleStatusComplete(
+                                                    'completed',
+                                                )
+                                            }
+                                            disabled={processingStatus !== null}
+                                            aria-label={t(
+                                                'appointment.complete',
+                                            )}
+                                            title={t('appointment.complete')}
+                                        >
+                                            {processingStatus ===
+                                            'completed' ? (
+                                                <LoaderCircle className="size-4 animate-spin" />
+                                            ) : (
+                                                <Check className="size-4" />
+                                            )}
+                                        </Button>
+                                    </TooltipTrigger>
+                                </Tooltip>
+                                <Tooltip>
+                                    <TooltipContent>
+                                        <p>{t('appointment.cancel')}</p>
+                                    </TooltipContent>
+                                    <TooltipTrigger>
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            size="icon-sm"
+                                            className="cursor-pointer text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                            onClick={() =>
+                                                handleStatusCancel('cancelled')
+                                            }
+                                            disabled={processingStatus !== null}
+                                            aria-label={t('appointment.cancel')}
+                                            title={t('appointment.cancel')}
+                                        >
+                                            {processingStatus ===
+                                            'cancelled' ? (
+                                                <LoaderCircle className="size-4 animate-spin" />
+                                            ) : (
+                                                <X className="size-4" />
+                                            )}
+                                        </Button>
+                                    </TooltipTrigger>
+                                </Tooltip>
                             </div>
                         ) : (
                             canCancel && (
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="icon-sm"
-                                    className="cursor-pointer text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                    onClick={() =>
-                                        handleStatusCancel('cancelled')
-                                    }
-                                    disabled={processingStatus !== null}
-                                    aria-label={t('appointment.cancel')}
-                                    title={t('appointment.cancel')}
-                                >
-                                    {processingStatus === 'cancelled' ? (
-                                        <LoaderCircle className="size-4 animate-spin" />
-                                    ) : (
-                                        <X className="size-4" />
-                                    )}
-                                </Button>
+                                <Tooltip>
+                                    <TooltipContent>
+                                        <p>{t('appointment.cancel')}</p>
+                                    </TooltipContent>
+                                    <TooltipTrigger>
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            size="icon-sm"
+                                            className="cursor-pointer text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                            onClick={() =>
+                                                handleStatusCancel('cancelled')
+                                            }
+                                            disabled={processingStatus !== null}
+                                            aria-label={t('appointment.cancel')}
+                                            title={t('appointment.cancel')}
+                                        >
+                                            {processingStatus ===
+                                            'cancelled' ? (
+                                                <LoaderCircle className="size-4 animate-spin" />
+                                            ) : (
+                                                <X className="size-4" />
+                                            )}
+                                        </Button>
+                                    </TooltipTrigger>
+                                </Tooltip>
                             )
                         )}
                     </div>

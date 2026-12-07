@@ -26,7 +26,7 @@ export default function Welcome() {
             <Head title="AutoService" />
 
             <main className="dark flex h-svh w-full flex-col overflow-hidden bg-background font-[Manrope] text-foreground">
-                <header className="mx-auto flex h-20 w-full max-w-7xl shrink-0 items-center justify-between px-6">
+                <header className="welcome-header mx-auto flex h-20 w-full max-w-7xl shrink-0 items-center justify-between px-6">
                     <Link
                         href="/"
                         className="text-xl font-semibold tracking-tight"
@@ -101,7 +101,7 @@ export default function Welcome() {
                     </div>
                 </section>
 
-                <footer className="mx-auto flex h-16 w-full max-w-7xl shrink-0 items-center justify-between gap-4 px-6">
+                <footer className="welcome-footer mx-auto flex h-16 w-full max-w-7xl shrink-0 items-center justify-between gap-4 px-6">
                     <div className="flex flex-col gap-1">
                         <span className="text-xs text-muted-foreground">
                             {t('welcome.developed_by', {

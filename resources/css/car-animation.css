@@ -156,7 +156,13 @@
     }
 }
 
-:is(.welcome-heading, .welcome-subtitle, .welcome-action) {
+:is(
+    .welcome-heading,
+    .welcome-subtitle,
+    .welcome-action,
+    .welcome-header,
+    .welcome-footer
+) {
     animation: text-reveal 0.7s ease-out both;
 }
 
@@ -168,7 +174,8 @@
     animation-delay: 3.8s;
 }
 
-.welcome-action {
+.welcome-action,
+.welcome-footer {
     animation-delay: 4s;
 }
 
